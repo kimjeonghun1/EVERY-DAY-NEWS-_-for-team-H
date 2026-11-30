@@ -277,6 +277,25 @@
   <!-- 5. 항공·교통 (_8 시안) -->
   <section class="m-page" id="mp-travel" hidden>
     <div class="m-card">
+      <div class="m-card-hd"><span>실시간 교통상황 (회사 주변)</span><span class="m-badge ok">LIVE</span></div>
+      <div class="m-card-bd" style="display:flex;flex-direction:column;gap:8px">
+        <div class="m-chips" id="mTrafficChips" style="margin-bottom:0">
+          <button type="button" class="m-chip" data-mtq="서울 송파구 위례성대로16길 30" data-mtz="14" aria-pressed="true">회사(송파)</button>
+          <button type="button" class="m-chip" data-mtq="서울특별시" data-mtz="11" aria-pressed="false">서울·수도권</button>
+          <button type="button" class="m-chip" data-mtq="판교IC" data-mtz="11" aria-pressed="false">경부·중부</button>
+          <button type="button" class="m-chip" data-mtq="대전광역시" data-mtz="11" aria-pressed="false">대전·충청</button>
+          <button type="button" class="m-chip" data-mtq="부산광역시" data-mtz="11" aria-pressed="false">부산·경남</button>
+        </div>
+        <iframe id="mTrafficFrame" title="실시간 교통 지도" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%EC%9C%84%EB%A1%80%EC%84%B1%EB%8C%80%EB%A1%9C16%EA%B8%B8+30&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed&amp;layer=t" style="width:100%;height:230px;border:1px solid var(--line);border-radius:8px;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <a class="m-btn" style="justify-content:center;height:34px" href="https://www.roadplus.co.kr/" target="_blank" rel="noopener">로드플러스 ↗</a>
+          <a class="m-btn" style="justify-content:center;height:34px" href="https://www.its.go.kr/" target="_blank" rel="noopener">ITS CCTV ↗</a>
+          <a class="m-btn" style="justify-content:center;height:34px" href="https://topis.seoul.go.kr/" target="_blank" rel="noopener">서울 TOPIS ↗</a>
+          <a class="m-btn" style="justify-content:center;height:34px" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%9C%84%EB%A1%80%EC%84%B1%EB%8C%80%EB%A1%9C16%EA%B8%B8%2030" target="_blank" rel="noopener">네이버 지도 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="m-card">
       <div class="m-card-hd"><span>항공권 최저가 직결 검색</span></div>
       <div class="m-card-bd" style="display:flex;flex-direction:column;gap:8px">
         <div style="display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:center">
@@ -660,6 +679,11 @@
   $('mtDep').value = addDays(1); $('mtRet').value = addDays(4);
   $('mtSwap').addEventListener('click', function () { var a = $('mtFrom').value; $('mtFrom').value = $('mtTo').value; $('mtTo').value = a; });
   document.querySelectorAll('[data-mroute]').forEach(function (b) { b.addEventListener('click', function () { var p = b.dataset.mroute.split(','); $('mtFrom').value = p[0]; $('mtTo').value = p[1]; }); });
+  $('mTrafficChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mtq]'); if (!b) return;
+    document.querySelectorAll('#mTrafficChips .m-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    $('mTrafficFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(b.dataset.mtq) + '&t=&z=' + encodeURIComponent(b.dataset.mtz || '12') + '&ie=UTF8&iwloc=&output=embed&layer=t';
+  });
   $('mtSky').addEventListener('click', function () {
     var f = ac($('mtFrom').value, 'SEL').toLowerCase(), t = ac($('mtTo').value, 'CJU').toLowerCase();
     window.open('https://www.skyscanner.co.kr/transport/flights/' + f + '/' + t + '/' + $('mtDep').value.replace(/-/g, '').slice(2) + '/' + $('mtRet').value.replace(/-/g, '').slice(2) + '/?adults=1', '_blank', 'noopener');

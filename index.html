@@ -781,6 +781,30 @@
       <div class="stack">
         <div class="card">
           <div class="card-hd">
+            <h2><span class="bar"></span>실시간 도로·교통상황 지도</h2>
+            <div class="seg" id="trafficSeg">
+              <button type="button" data-tq="서울 송파구 위례성대로16길 30" data-tz="14" aria-pressed="true">회사 주변(송파)</button>
+              <button type="button" data-tq="서울특별시" data-tz="11" aria-pressed="false">서울·수도권</button>
+              <button type="button" data-tq="판교IC" data-tz="11" aria-pressed="false">경부·중부</button>
+              <button type="button" data-tq="용인시" data-tz="10" aria-pressed="false">영동·강원</button>
+              <button type="button" data-tq="대전광역시" data-tz="11" aria-pressed="false">대전·충청</button>
+              <button type="button" data-tq="부산광역시" data-tz="11" aria-pressed="false">부산·경남</button>
+            </div>
+          </div>
+          <div style="position:relative;height:380px;width:100%;background:var(--subtle)">
+            <iframe id="trafficMapFrame" title="실시간 교통상황 지도" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%EC%9C%84%EB%A1%80%EC%84%B1%EB%8C%80%EB%A1%9C16%EA%B8%B8+30&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed&amp;layer=t" style="width:100%;height:100%;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="feed-foot">
+            <span>기준: <b>서울 송파구 위례성대로16길 30</b> · 실시간 혼잡도 레이어</span>
+            <div style="display:flex;gap:6px">
+              <a class="ctl" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%9C%84%EB%A1%80%EC%84%B1%EB%8C%80%EB%A1%9C16%EA%B8%B8%2030" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">네이버 지도 ↗</a>
+              <a class="ctl" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%9C%84%EB%A1%80%EC%84%B1%EB%8C%80%EB%A1%9C16%EA%B8%B8%2030" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">카카오맵 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
             <h2><span class="bar"></span>임직원 출장·휴가 항공권 통합 검색</h2>
             <div class="seg" id="trTripSeg">
               <button type="button" data-trip="round" aria-pressed="true">왕복</button>
@@ -840,6 +864,17 @@
       </div>
 
       <aside class="stack">
+        <div class="card">
+          <div class="card-hd"><h3><span class="bar"></span>실시간 교통 · CCTV · 돌발상황</h3><span class="badge ok">LIVE</span></div>
+          <div class="card-bd">
+            <div class="link-grid">
+              <a class="link-box" href="https://www.roadplus.co.kr/" target="_blank" rel="noopener"><b>도로공사 로드플러스 ↗</b><span>고속도로 소요시간·CCTV</span></a>
+              <a class="link-box" href="https://www.its.go.kr/" target="_blank" rel="noopener"><b>국가교통정보센터(ITS) ↗</b><span>전국 국도·돌발사고</span></a>
+              <a class="link-box" href="https://topis.seoul.go.kr/" target="_blank" rel="noopener"><b>서울시 TOPIS ↗</b><span>올림픽대로·강변북로</span></a>
+              <a class="link-box" href="https://smss.seoulmetro.co.kr/" target="_blank" rel="noopener"><b>서울 지하철 실시간 ↗</b><span>5·8·9호선 운행·지연</span></a>
+            </div>
+          </div>
+        </div>
         <div class="card">
           <div class="card-hd"><h3><span class="bar"></span>항공·철도 이용 팁</h3></div>
           <div class="card-bd" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--sub)">
@@ -1976,6 +2011,11 @@
   });
   document.querySelectorAll('[data-qfly]').forEach(function (b) {
     b.addEventListener('click', function () { var p = b.dataset.qfly.split(','); openFlight(p[0], p[1], p[2], $('trDep').value, $('trRet').value, trTrip, $('trPax').value); });
+  });
+  $('trafficSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tq]'); if (!b) return;
+    document.querySelectorAll('#trafficSeg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    $('trafficMapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(b.dataset.tq) + '&t=&z=' + encodeURIComponent(b.dataset.tz || '12') + '&ie=UTF8&iwloc=&output=embed&layer=t';
   });
 
   /* ───────── Lo-Fi 플레이어 ───────── */
