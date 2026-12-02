@@ -3,24 +3,24 @@
     {
       "name": "금(USD/oz)",
       "symbol": "GC=F",
-      "value": "$3,622.2",
-      "change": -1.19,
+      "value": "$3,609.3",
+      "change": -0.51,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "코스피",
       "symbol": "^KS11",
-      "value": "5,284.58",
-      "change": 7.5,
+      "value": "5,328.75",
+      "change": 0.84,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "코스닥",
       "symbol": "^KQ11",
-      "value": "731.72",
-      "change": 3.21,
+      "value": "733.40",
+      "change": 0.23,
       "group": "index",
       "source": "글로벌 지표"
     },
@@ -43,8 +43,8 @@
     {
       "name": "닛케이225",
       "symbol": "^N225",
-      "value": "60,355.85",
-      "change": 2.8,
+      "value": "60,918.60",
+      "change": 0.93,
       "group": "index",
       "source": "글로벌 지표"
     },
@@ -59,96 +59,96 @@
     {
       "name": "원/달러",
       "symbol": "KRW=X",
-      "value": "1,326.7원",
-      "change": 0.2,
+      "value": "1,327.2원",
+      "change": 0.24,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "WTI유",
       "symbol": "CL=F",
-      "value": "$86.19",
-      "change": 4.6,
+      "value": "$86.70",
+      "change": 0.34,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "삼성전자",
       "symbol": "005930",
-      "value": "193,200원",
-      "change": 0.78,
+      "value": "194,400원",
+      "change": 0.62,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "SK하이닉스",
       "symbol": "000660",
-      "value": "1,260,000원",
-      "change": 1.86,
+      "value": "1,291,000원",
+      "change": 2.46,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "LG엔솔",
       "symbol": "373220",
-      "value": "322,500원",
-      "change": 0.47,
+      "value": "318,000원",
+      "change": -1.4,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "삼성바이오",
       "symbol": "207940",
-      "value": "1,300,000원",
-      "change": -2.99,
+      "value": "1,304,000원",
+      "change": 0.31,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "현대차",
       "symbol": "005380",
-      "value": "280,000원",
-      "change": -0.71,
+      "value": "269,500원",
+      "change": -3.75,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "기아",
       "symbol": "000270",
-      "value": "98,700원",
-      "change": -0.3,
+      "value": "96,800원",
+      "change": -1.93,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "NAVER",
       "symbol": "035420",
-      "value": "164,600원",
-      "change": 0.24,
+      "value": "165,400원",
+      "change": 0.49,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "카카오",
       "symbol": "035720",
-      "value": "31,000원",
-      "change": -1.59,
+      "value": "30,950원",
+      "change": -0.16,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "KB금융",
       "symbol": "105560",
-      "value": "150,100원",
-      "change": 3.23,
+      "value": "147,900원",
+      "change": -1.47,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "현대건설",
       "symbol": "000720",
-      "value": "76,600원",
-      "change": 1.32,
+      "value": "76,550원",
+      "change": -0.07,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
