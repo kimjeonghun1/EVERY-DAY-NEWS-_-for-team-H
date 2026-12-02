@@ -127,6 +127,7 @@
     </div>
   </div>
   <div class="m-tools">
+    <button type="button" class="m-btn primary" id="mPollBtn" hidden>🗳️ 투표</button>
     <button type="button" class="m-btn" id="mThemeBtn"></button>
     <a class="m-btn" href="./index.html?view=pc">PC</a>
   </div>
@@ -390,6 +391,21 @@
     <div style="font-size:10px;color:var(--mute);text-align:center">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
   </div>
 </main>
+
+<!-- 모바일 투표함 팝업 (data/poll.json enabled: true/false 제어) -->
+<div id="mPollModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div style="width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;overflow:hidden">
+    <div style="padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+      <b id="mPollTitle" style="font-size:14px">🗳️ 투표함</b>
+      <button type="button" class="m-btn" id="mPollClose">닫기</button>
+    </div>
+    <div id="mPollBody" style="padding:14px;display:flex;flex-direction:column;gap:8px"></div>
+    <div style="padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between">
+      <button type="button" class="m-btn" id="mPollHide" style="font-size:11px;color:var(--mute)">오늘 보지 않기</button>
+      <button type="button" class="m-btn" id="mPollClose2">확인</button>
+    </div>
+  </div>
+</div>
 
 <nav class="m-nav" id="mNav" role="tablist" aria-label="모바일 하단 메뉴">
   <button class="m-tab" data-mtab="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>홈</span></button>
@@ -772,6 +788,75 @@
       var val = JSON.stringify({ day: td, today: todayVal, total: totalVal });
       try { sessionStorage.setItem(sk, val); localStorage.setItem('briefing-vb-kst-last', val); } catch (e) {}
     });
+  })();
+
+  /* 모바일 팝업 투표함 (data/poll.json enabled: true/false) */
+  (function () {
+    var cfg = null;
+    function renderMPoll() {
+      if (!cfg) return;
+      $('mPollTitle').textContent = '🗳️ ' + (cfg.title || '투표함');
+      var body = $('mPollBody'), eu = safeUrl(cfg.embedUrl);
+      if (eu) { body.innerHTML = '<iframe src="' + esc(eu) + '" style="width:100%;height:340px;border:1px solid var(--line);border-radius:8px" loading="lazy"></iframe>'; return; }
+      var pid = String(cfg.id || 'default'), opts = Array.isArray(cfg.options) ? cfg.options : [];
+      var vk = 'briefing-poll-voted-' + pid, mv = null, pick = null;
+      try { mv = localStorage.getItem(vk); } catch (e) {}
+      function draw() {
+        var html = (cfg.description ? '<div style="font-size:12px;color:var(--sub)">' + esc(cfg.description) + '</div>' : '');
+        html += opts.map(function (o, i) {
+          var pk = pick === i || mv === o;
+          return '<button type="button" data-mpopt="' + i + '" ' + (mv !== null ? 'disabled' : '') + ' style="width:100%;text-align:left;padding:9px 11px;border-radius:8px;border:1px solid ' + (pk ? 'var(--primary)' : 'var(--line-2)') + ';background:' + (pk ? 'var(--primary-soft)' : 'var(--subtle)') + ';font-size:13px;font-weight:600">' + (pk ? '✓ ' : '○ ') + esc(o) + '</button>';
+        }).join('');
+        if (mv === null) {
+          if (cfg.allowCustom !== false) html += '<input class="m-inp" id="mPollCustom" placeholder="자유투고 (직접 메뉴 제안)..." />';
+          html += '<input class="m-inp" id="mPollWho" placeholder="이름 (선택 · 익명 가능)" />';
+          html += '<button type="button" class="m-btn primary" id="mPollSub" style="width:100%;height:38px;justify-content:center">투표 제출하기</button>';
+        } else {
+          html += '<div style="padding:9px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:700;text-align:center">✓ 투표 완료: ' + esc(mv) + '</div>';
+        }
+        body.innerHTML = html;
+      }
+      draw();
+      body.onclick = function (e) {
+        var b = e.target.closest('[data-mpopt]');
+        if (b && mv === null) {
+          pick = Number(b.dataset.mpopt);
+          var pc = $('mPollCustom') ? $('mPollCustom').value : '', pw = $('mPollWho') ? $('mPollWho').value : '';
+          draw();
+          if ($('mPollCustom')) $('mPollCustom').value = pc;
+          if ($('mPollWho')) $('mPollWho').value = pw;
+          return;
+        }
+        if (e.target.id === 'mPollSub' && mv === null) {
+          var custom = ($('mPollCustom') ? $('mPollCustom').value : '').trim();
+          var who = ($('mPollWho') ? $('mPollWho').value : '').trim() || '익명';
+          var choice = pick !== null ? opts[pick] : '';
+          if (!choice && !custom) return;
+          var fv = choice && custom ? (choice + ' / 자유투고: ' + custom) : (choice || ('자유투고: ' + custom));
+          e.target.disabled = true; e.target.textContent = '제출 중...';
+          fetch('https://formsubmit.co/ajax/' + atob('amF5a2ltQHNhbWJvZW5nLmNvLmty'), {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: '[구조부 투표] ' + (cfg.title || pid), 투표항목: choice || '(자유투고)', 자유투고: custom || '-', 작성자: who, _template: 'table' })
+          }).finally(function () { mv = fv; try { localStorage.setItem(vk, mv); } catch (err) {} draw(); });
+        }
+      };
+    }
+    function openMPoll() { renderMPoll(); $('mPollModal').hidden = false; }
+    $('mPollBtn').addEventListener('click', openMPoll);
+    $('mPollClose').addEventListener('click', function () { $('mPollModal').hidden = true; });
+    $('mPollClose2').addEventListener('click', function () { $('mPollModal').hidden = true; });
+    $('mPollHide').addEventListener('click', function () {
+      var td = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      if (cfg) try { localStorage.setItem('briefing-poll-hide-' + (cfg.id || 'default'), td); } catch (e) {}
+      $('mPollModal').hidden = true;
+    });
+    fetch('./data/poll.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!c || !c.enabled) return;
+      cfg = c; $('mPollBtn').hidden = false;
+      var td = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      var hd = null; try { hd = localStorage.getItem('briefing-poll-hide-' + (c.id || 'default')); } catch (e) {}
+      if (hd !== td) openMPoll();
+    }).catch(function () {});
   })();
 
   var h = location.hash.replace(/^#/, '').split('/')[0];

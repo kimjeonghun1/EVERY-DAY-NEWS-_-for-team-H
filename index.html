@@ -390,6 +390,7 @@
         <div class="wx-panel" id="wxPanel" hidden></div>
       </div>
       <button class="ctl" id="themeBtn" type="button" title="라이트/다크 전환"></button>
+      <button class="ctl primary" id="pollBtn" type="button" hidden title="진행 중인 투표 열기"><span>🗳️ 투표</span></button>
       <button class="ctl" id="reqBtn" type="button" title="문의 및 개선 요청"><span class="icw" data-ic="mail"></span><span>문의사항</span></button>
       <a class="ctl" href="./m.html" title="모바일 전용 화면으로 이동"><span class="icw" data-ic="phone"></span><span>모바일</span></a>
     </div>
@@ -1024,6 +1025,21 @@
   <option value="나트랑">나트랑 (CXR)</option><option value="방콕">방콕 (BKK)</option><option value="싱가포르">싱가포르 (SIN)</option>
   <option value="홍콩">홍콩 (HKG)</option><option value="괌">괌 (GUM)</option>
 </datalist>
+
+<!-- 투표함 팝업 모달 (data/poll.json enabled: true/false 로 제어) -->
+<div class="modal-bg" id="pollModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pollTitle" style="max-width:460px">
+    <div class="modal-hd">
+      <h3 id="pollTitle" style="font-size:15px;font-weight:700">🗳️ 투표함</h3>
+      <button type="button" class="ctl" id="pollClose" style="width:30px;height:30px;padding:0;justify-content:center" aria-label="닫기"><span class="icw" data-ic="x"></span></button>
+    </div>
+    <div class="modal-bd" id="pollBody"></div>
+    <div class="modal-ft" style="justify-content:space-between">
+      <button type="button" class="ctl" id="pollHideToday" style="font-size:11.5px;color:var(--mute)">오늘 하루 보지 않기</button>
+      <button type="button" class="ctl" id="pollCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
 
 <!-- 문의사항 모달 -->
 <div class="modal-bg" id="reqModal" hidden>
@@ -2275,6 +2291,105 @@
   }
   $('lottoGenBtn').addEventListener('click', genLotto);
   genLotto();
+
+  /* ───────── 팝업 투표함 (data/poll.json enabled: true/false 제어) ───────── */
+  (function () {
+    var pollCfg = null;
+    function renderPoll() {
+      if (!pollCfg) return;
+      $('pollTitle').textContent = '🗳️ ' + (pollCfg.title || '투표함');
+      var body = $('pollBody');
+      var eu = safeUrl(pollCfg.embedUrl);
+      if (eu) {
+        body.innerHTML = (pollCfg.description ? '<div style="font-size:12.5px;color:var(--sub)">' + esc(pollCfg.description) + '</div>' : '') +
+          '<iframe src="' + esc(eu) + '" style="width:100%;height:380px;border:1px solid var(--line);border-radius:8px" loading="lazy"></iframe>';
+        return;
+      }
+      var pid = String(pollCfg.id || 'default'), opts = Array.isArray(pollCfg.options) ? pollCfg.options : [];
+      var votedKey = 'briefing-poll-voted-' + pid;
+      var myVote = null, pickedIdx = null;
+      try { myVote = localStorage.getItem(votedKey); } catch (e) {}
+
+      function draw() {
+        var html = (pollCfg.description ? '<div style="font-size:12.5px;color:var(--sub)">' + esc(pollCfg.description) + '</div>' : '');
+        html += '<div style="display:flex;flex-direction:column;gap:6px">';
+        opts.forEach(function (opt, idx) {
+          var sel = pickedIdx === idx || myVote === opt;
+          html += '<button type="button" data-poll-opt="' + idx + '" ' + (myVote !== null ? 'disabled' : '') +
+            ' style="width:100%;text-align:left;padding:9px 12px;border-radius:8px;border:1px solid ' + (sel ? 'var(--primary)' : 'var(--line-2)') +
+            ';background:' + (sel ? 'var(--primary-soft)' : 'var(--subtle)') + ';cursor:' + (myVote !== null ? 'default' : 'pointer') + ';font-size:13px;font-weight:600">' +
+            (sel ? '✓ ' : '○ ') + esc(opt) + '</button>';
+        });
+        html += '</div>';
+        if (myVote === null) {
+          if (pollCfg.allowCustom !== false) {
+            html += '<div class="field" style="margin-top:4px"><label for="pollCustom">자유투고 (직접 메뉴 제안 · 선택)</label><input class="inp" id="pollCustom" placeholder="예: 방어회, 양갈비, 킹크랩 등 자유롭게 입력..." /></div>';
+          }
+          html += '<div class="field"><label for="pollWho">이름 (선택 · 익명 가능)</label><input class="inp" id="pollWho" placeholder="익명" /></div>';
+          html += '<button type="button" class="ctl primary" id="pollSubmitBtn" style="width:100%;height:36px;justify-content:center;font-size:13.5px">투표 제출하기</button>';
+          html += '<div class="req-status" id="pollMsg"></div>';
+        } else {
+          html += '<div style="padding:10px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-size:12.5px;font-weight:700;text-align:center">✓ 투표 완료: ' + esc(myVote) + '</div>';
+        }
+        body.innerHTML = html;
+      }
+      draw();
+      body.onclick = function (e) {
+        var b = e.target.closest('[data-poll-opt]');
+        if (b && myVote === null) {
+          pickedIdx = Number(b.dataset.pollOpt);
+          var prevCustom = $('pollCustom') ? $('pollCustom').value : '';
+          var prevWho = $('pollWho') ? $('pollWho').value : '';
+          draw();
+          if ($('pollCustom')) $('pollCustom').value = prevCustom;
+          if ($('pollWho')) $('pollWho').value = prevWho;
+          return;
+        }
+        if (e.target.id === 'pollSubmitBtn' && myVote === null) {
+          var custom = ($('pollCustom') ? $('pollCustom').value : '').trim();
+          var who = ($('pollWho') ? $('pollWho').value : '').trim() || '익명';
+          var choice = pickedIdx !== null ? opts[pickedIdx] : '';
+          if (!choice && !custom) { $('pollMsg').className = 'req-status err'; $('pollMsg').textContent = '메뉴를 선택하거나 자유투고에 입력해 주세요.'; return; }
+          var finalVal = choice && custom ? (choice + ' / 자유투고: ' + custom) : (choice || ('자유투고: ' + custom));
+          e.target.disabled = true; e.target.textContent = '제출 중...';
+          var api = safeUrl(pollCfg.appsScriptUrl);
+          var send = api
+            ? fetch(api, { method: 'POST', body: JSON.stringify({ id: pid, choice: choice, custom: custom, who: who }) })
+            : fetch('https://formsubmit.co/ajax/' + atob('amF5a2ltQHNhbWJvZW5nLmNvLmty'), {
+                method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({ _subject: '[구조부 투표] ' + (pollCfg.title || pid), 투표항목: choice || '(자유투고)', 자유투고: custom || '-', 작성자: who, _template: 'table' })
+              });
+          send.then(function () {
+            myVote = finalVal;
+            try { localStorage.setItem(votedKey, myVote); } catch (err) {}
+            draw();
+          }).catch(function () {
+            myVote = finalVal;
+            try { localStorage.setItem(votedKey, myVote); } catch (err) {}
+            draw();
+          });
+        }
+      };
+    }
+    function openPoll() { renderPoll(); $('pollModal').hidden = false; }
+    $('pollBtn').addEventListener('click', openPoll);
+    $('pollClose').addEventListener('click', function () { $('pollModal').hidden = true; });
+    $('pollCloseBtn').addEventListener('click', function () { $('pollModal').hidden = true; });
+    $('pollModal').addEventListener('click', function (e) { if (e.target === $('pollModal')) $('pollModal').hidden = true; });
+    $('pollHideToday').addEventListener('click', function () {
+      if (pollCfg) try { localStorage.setItem('briefing-poll-hide-' + (pollCfg.id || 'default'), kstToday()); } catch (e) {}
+      $('pollModal').hidden = true;
+    });
+    fetch('./data/poll.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+      if (!cfg || !cfg.enabled) return;
+      pollCfg = cfg;
+      $('pollBtn').hidden = false;
+      var pid = String(cfg.id || 'default');
+      var hiddenDay = null;
+      try { hiddenDay = localStorage.getItem('briefing-poll-hide-' + pid); } catch (e) {}
+      if (hiddenDay !== kstToday()) openPoll();
+    }).catch(function () {});
+  })();
 
   /* 초기 해시 탭 적용 */
   var h = location.hash.replace(/^#/, '').split('/')[0];
