@@ -2307,20 +2307,35 @@
       }
       var pid = String(pollCfg.id || 'default'), opts = Array.isArray(pollCfg.options) ? pollCfg.options : [];
       var votedKey = 'briefing-poll-voted-' + pid;
-      var myVote = null, pickedIdx = null;
+      var myVote = null, pickedIdx = null, liveData = null;
       try { myVote = localStorage.getItem(votedKey); } catch (e) {}
 
       function draw() {
+        var countsMap = (liveData && liveData.counts) || {};
+        var customsList = (liveData && Array.isArray(liveData.customs)) ? liveData.customs : [];
+        var total = (liveData && typeof liveData.total === 'number') ? liveData.total : 0;
+        var showBars = !!liveData && (myVote !== null || total > 0);
         var html = (pollCfg.description ? '<div style="font-size:12.5px;color:var(--sub)">' + esc(pollCfg.description) + '</div>' : '');
         html += '<div style="display:flex;flex-direction:column;gap:6px">';
         opts.forEach(function (opt, idx) {
-          var sel = pickedIdx === idx || myVote === opt;
+          var sel = pickedIdx === idx || (myVote && myVote.indexOf(opt) === 0);
+          var c = countsMap[opt] || 0;
+          var pct = total ? Math.round((c / total) * 100) : 0;
           html += '<button type="button" data-poll-opt="' + idx + '" ' + (myVote !== null ? 'disabled' : '') +
             ' style="width:100%;text-align:left;padding:9px 12px;border-radius:8px;border:1px solid ' + (sel ? 'var(--primary)' : 'var(--line-2)') +
-            ';background:' + (sel ? 'var(--primary-soft)' : 'var(--subtle)') + ';cursor:' + (myVote !== null ? 'default' : 'pointer') + ';font-size:13px;font-weight:600">' +
-            (sel ? '✓ ' : '○ ') + esc(opt) + '</button>';
+            ';background:' + (sel ? 'var(--primary-soft)' : 'var(--subtle)') + ';cursor:' + (myVote !== null ? 'default' : 'pointer') + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600">' +
+            '<span>' + (sel ? '✓ ' : '○ ') + esc(opt) + '</span>' +
+            (showBars ? '<span class="mono" style="font-size:11.5px;color:var(--primary-ink)">' + fmt(c) + '표 (' + pct + '%)</span>' : '') +
+            '</div>' +
+            (showBars ? '<div style="margin-top:5px;height:5px;border-radius:999px;background:var(--panel);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:var(--primary)"></div></div>' : '') +
+            '</button>';
         });
         html += '</div>';
+        if (customsList.length) {
+          html += '<div style="padding:8px 10px;border-radius:8px;background:var(--subtle);font-size:12px"><div style="font-weight:700;margin-bottom:4px;color:var(--sub)">💬 자유투고 제안 (' + customsList.length + ')</div>' +
+            customsList.slice(0, 8).map(function (x) { return '<div style="padding:2px 0;color:var(--ink)">• ' + esc(x.text) + ' <span style="color:var(--mute);font-size:11px">(' + esc(x.who || '익명') + ')</span></div>'; }).join('') + '</div>';
+        }
         if (myVote === null) {
           if (pollCfg.allowCustom !== false) {
             html += '<div class="field" style="margin-top:4px"><label for="pollCustom">자유투고 (직접 메뉴 제안 · 선택)</label><input class="inp" id="pollCustom" placeholder="예: 방어회, 양갈비, 킹크랩 등 자유롭게 입력..." /></div>';
@@ -2329,11 +2344,18 @@
           html += '<button type="button" class="ctl primary" id="pollSubmitBtn" style="width:100%;height:36px;justify-content:center;font-size:13.5px">투표 제출하기</button>';
           html += '<div class="req-status" id="pollMsg"></div>';
         } else {
-          html += '<div style="padding:10px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-size:12.5px;font-weight:700;text-align:center">✓ 투표 완료: ' + esc(myVote) + '</div>';
+          html += '<div style="padding:10px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-size:12.5px;font-weight:700;text-align:center">✓ 투표 완료: ' + esc(myVote) + (total ? ' · 현재 총 ' + fmt(total) + '명 참여' : '') + '</div>';
         }
         body.innerHTML = html;
       }
       draw();
+      var api = safeUrl(pollCfg.appsScriptUrl);
+      if (api) {
+        fetch(api + '?id=' + encodeURIComponent(pid), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j && j.ok) { liveData = j; draw(); } })
+          .catch(function () {});
+      }
       body.onclick = function (e) {
         var b = e.target.closest('[data-poll-opt]');
         if (b && myVote === null) {
@@ -2352,18 +2374,14 @@
           if (!choice && !custom) { $('pollMsg').className = 'req-status err'; $('pollMsg').textContent = '메뉴를 선택하거나 자유투고에 입력해 주세요.'; return; }
           var finalVal = choice && custom ? (choice + ' / 자유투고: ' + custom) : (choice || ('자유투고: ' + custom));
           e.target.disabled = true; e.target.textContent = '제출 중...';
-          var api = safeUrl(pollCfg.appsScriptUrl);
           var send = api
-            ? fetch(api, { method: 'POST', body: JSON.stringify({ id: pid, choice: choice, custom: custom, who: who }) })
+            ? fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: pid, choice: choice, custom: custom, who: who }) })
+                .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) liveData = j; })
             : fetch('https://formsubmit.co/ajax/' + atob('amF5a2ltQHNhbWJvZW5nLmNvLmty'), {
                 method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({ _subject: '[구조부 투표] ' + (pollCfg.title || pid), 투표항목: choice || '(자유투고)', 자유투고: custom || '-', 작성자: who, _template: 'table' })
               });
-          send.then(function () {
-            myVote = finalVal;
-            try { localStorage.setItem(votedKey, myVote); } catch (err) {}
-            draw();
-          }).catch(function () {
+          send.finally(function () {
             myVote = finalVal;
             try { localStorage.setItem(votedKey, myVote); } catch (err) {}
             draw();
