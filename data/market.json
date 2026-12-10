@@ -3,56 +3,56 @@
     {
       "name": "금(USD/oz)",
       "symbol": "GC=F",
-      "value": "$3,799.0",
-      "change": 0.05,
+      "value": "$3,855.5",
+      "change": 1.54,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "코스피",
       "symbol": "^KS11",
-      "value": "5,285.83",
-      "change": -0.8,
+      "value": "5,260.88",
+      "change": 0.71,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "코스닥",
       "symbol": "^KQ11",
-      "value": "728.04",
-      "change": -0.2,
+      "value": "724.63",
+      "change": 2.45,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "나스닥",
       "symbol": "^IXIC",
-      "value": "24,026.10",
-      "change": 0.84,
+      "value": "24,063.38",
+      "change": 0.16,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "S&P500",
       "symbol": "^GSPC",
-      "value": "7,257.08",
-      "change": 0.48,
+      "value": "7,258.07",
+      "change": 0.01,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "닛케이225",
       "symbol": "^N225",
-      "value": "59,291.60",
-      "change": -1.2,
+      "value": "59,354.99",
+      "change": -0.45,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "다우존스",
       "symbol": "^DJI",
-      "value": "50,738.8",
-      "change": 0.63,
+      "value": "50,735.2",
+      "change": -0.01,
       "group": "index",
       "source": "글로벌 지표"
     },
@@ -67,64 +67,64 @@
     {
       "name": "WTI유",
       "symbol": "CL=F",
-      "value": "$82.41",
-      "change": 0.15,
+      "value": "$82.29",
+      "change": -0.0,
       "group": "index",
       "source": "글로벌 지표"
     },
     {
       "name": "삼성전자",
       "symbol": "005930",
-      "value": "182,600원",
-      "change": -2.35,
+      "value": "182,400원",
+      "change": -2.46,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "SK하이닉스",
       "symbol": "000660",
-      "value": "1,242,000원",
-      "change": -2.2,
+      "value": "1,229,000원",
+      "change": -3.23,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "LG엔솔",
       "symbol": "373220",
-      "value": "338,500원",
-      "change": 3.83,
+      "value": "332,500원",
+      "change": 1.99,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "삼성바이오",
       "symbol": "207940",
-      "value": "1,431,000원",
-      "change": 4.91,
+      "value": "1,430,000원",
+      "change": 4.84,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "현대차",
       "symbol": "005380",
-      "value": "277,500원",
-      "change": 2.59,
+      "value": "274,500원",
+      "change": 1.48,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "기아",
       "symbol": "000270",
-      "value": "98,300원",
-      "change": -2.19,
+      "value": "98,000원",
+      "change": -2.49,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "NAVER",
       "symbol": "035420",
-      "value": "164,300원",
-      "change": 0.86,
+      "value": "163,700원",
+      "change": 0.49,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
@@ -139,87 +139,87 @@
     {
       "name": "KB금융",
       "symbol": "105560",
-      "value": "154,450원",
-      "change": -0.16,
+      "value": "154,100원",
+      "change": -0.39,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "현대건설",
       "symbol": "000720",
-      "value": "79,200원",
-      "change": -3.3,
+      "value": "79,400원",
+      "change": -3.05,
       "group": "kr",
       "source": "KRX/Yahoo"
     },
     {
       "name": "엔비디아",
       "symbol": "NVDA",
-      "value": "$129.86",
-      "change": -0.77,
+      "value": "$132.82",
+      "change": 2.28,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "애플",
       "symbol": "AAPL",
-      "value": "$354.05",
-      "change": 1.31,
+      "value": "$352.27",
+      "change": -0.5,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "MS",
       "symbol": "MSFT",
-      "value": "$476.88",
-      "change": 3.99,
+      "value": "$457.89",
+      "change": -3.98,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "구글",
       "symbol": "GOOGL",
-      "value": "$284.55",
-      "change": -1.11,
+      "value": "$282.54",
+      "change": -0.71,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "아마존",
       "symbol": "AMZN",
-      "value": "$259.43",
-      "change": 1.63,
+      "value": "$257.55",
+      "change": -0.72,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "메타",
       "symbol": "META",
-      "value": "$660.62",
-      "change": 1.54,
+      "value": "$651.17",
+      "change": -1.43,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "테슬라",
       "symbol": "TSLA",
-      "value": "$364.70",
-      "change": -0.93,
+      "value": "$349.02",
+      "change": -4.3,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "브로드컴",
       "symbol": "AVGO",
-      "value": "$312.04",
-      "change": 0.59,
+      "value": "$316.37",
+      "change": 1.39,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "넷플릭스",
       "symbol": "NFLX",
-      "value": "$59.46",
+      "value": "$59.94",
       "change": 0.81,
       "group": "us",
       "source": "NASDAQ"
@@ -227,40 +227,40 @@
     {
       "name": "AMD",
       "symbol": "AMD",
-      "value": "$418.96",
-      "change": -2.27,
+      "value": "$437.85",
+      "change": 4.51,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "팔란티어",
       "symbol": "PLTR",
-      "value": "$184.42",
-      "change": 3.86,
+      "value": "$188.41",
+      "change": 2.16,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "코스트코",
       "symbol": "COST",
-      "value": "$1,085.86",
-      "change": -0.99,
+      "value": "$1,081.25",
+      "change": -0.42,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "ASML",
       "symbol": "ASML",
-      "value": "$1,329.57",
-      "change": -0.3,
+      "value": "$1,309.24",
+      "change": -1.53,
       "group": "us",
       "source": "NASDAQ"
     },
     {
       "name": "인텔",
       "symbol": "INTC",
-      "value": "$55.35",
-      "change": -0.52,
+      "value": "$57.55",
+      "change": 3.97,
       "group": "us",
       "source": "NASDAQ"
     }
