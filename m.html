@@ -424,6 +424,9 @@
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+      <select id="mAucSigungu" class="m-inp" style="grid-column:1 / -1;height:32px;font-size:12px">
+        <option value="">시·군·구 전체</option>
+      </select>
       <select id="mAucPriceRange" class="m-inp" style="height:32px;font-size:12px">
         <option value="">최저가 전체</option>
         <optgroup label="1억 단위 구간별">
@@ -476,6 +479,11 @@
 
     <div class="m-card" id="mAucList">
       <div class="m-item" style="text-align:center;color:var(--mute);padding:28px">경매 데이터 불러오는 중...</div>
+    </div>
+    <div id="mAucMoreBar" style="display:none;justify-content:center;align-items:center;gap:8px;margin-top:8px">
+      <span class="mono" id="mAucShownInfo" style="font-size:11.5px;color:var(--mute)"></span>
+      <button type="button" class="m-btn" id="mAucMoreBtn" style="height:32px;font-size:12px">더 보기 (+60건)</button>
+      <button type="button" class="m-btn" id="mAucAllBtn" style="height:32px;font-size:12px">전체 보기</button>
     </div>
   </section>
 
@@ -975,6 +983,7 @@
     var items = [];
     var reg = 'all';
     var onlyFav = false;
+    var mShowLimit = 60;
     var favs = new Set();
     try { JSON.parse(localStorage.getItem(FAV_KEY) || '[]').forEach(function (x) { favs.add(x); }); } catch (e) {}
     function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs))); } catch (e) {} }
@@ -986,9 +995,45 @@
       if (eok > 0) return eok + '억';
       return man.toLocaleString() + '만';
     }
+    function stripUnit(addr) {
+      return String(addr || '')
+        .replace(/\([^()]*\)\s*$/, '')
+        .replace(/\s+\d+동.*$/, '')
+        .replace(/\s+(지하|지상)?\d+층.*$/, '')
+        .replace(/\s+\d+호.*$/, '')
+        .trim();
+    }
+    function buildMapUrl(it) {
+      var q = it.aptName
+        ? [it.sido, it.sigungu, it.dong, it.aptName].filter(Boolean).join(' ')
+        : (stripUnit(it.address) || it.address);
+      return 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+    }
+    function buildPriceUrl(it) {
+      var q = it.aptName
+        ? [it.sigungu, it.dong, it.aptName, '실거래가 시세'].filter(Boolean).join(' ')
+        : [stripUnit(it.address), '아파트 시세'].filter(Boolean).join(' ');
+      return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
+    }
+    function populateMSigungu() {
+      var sel = $('mAucSigungu');
+      if (!sel) return;
+      var counts = {};
+      items.forEach(function (it) {
+        if (reg !== 'all' && it.regionKey !== reg) return;
+        var sg = it.sigungu || '';
+        if (sg) counts[sg] = (counts[sg] || 0) + 1;
+      });
+      var keys = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+      sel.innerHTML = '<option value="">시·군·구 전체 (' + keys.length + ')</option>'
+        + keys.map(function (k) {
+          return '<option value="' + esc(k) + '">' + esc(k) + ' (' + counts[k] + ')</option>';
+        }).join('');
+    }
     function renderMAuc() {
       var list = $('mAucList');
       if (!list) return;
+      var sgFilter = $('mAucSigungu') ? $('mAucSigungu').value : '';
       var q = ($('mAucQ') ? $('mAucQ').value : '').trim().toLowerCase();
       var priceRange = $('mAucPriceRange') ? $('mAucPriceRange').value : '';
       var areaRange = $('mAucAreaRange') ? $('mAucAreaRange').value : '';
@@ -1007,6 +1052,7 @@
       }
       var rows = items.filter(function (it) {
         if (reg !== 'all' && it.regionKey !== reg) return false;
+        if (sgFilter && it.sigungu !== sgFilter) return false;
         if (onlyFav && !favs.has(it.id)) return false;
         if (priceRange) {
           if (pMin > 0 && it.minPrice <= pMin) return false;
@@ -1031,11 +1077,18 @@
         if (sortBy === 'failDesc') return (b.failCount - a.failCount) || (a.minPriceRate - b.minPriceRate);
         return (a.saleDate || '9999').localeCompare(b.saleDate || '9999') || (a.minPriceRate - b.minPriceRate);
       });
+      var mMoreBar = $('mAucMoreBar');
       if (!rows.length) {
         list.innerHTML = '<div class="m-item" style="text-align:center;color:var(--mute);padding:28px">조건에 맞는 경매 물건이 없습니다.</div>';
+        if (mMoreBar) mMoreBar.style.display = 'none';
         return;
       }
-      list.innerHTML = rows.slice(0, 150).map(function (it) {
+      var visible = rows.slice(0, mShowLimit);
+      if (mMoreBar) {
+        mMoreBar.style.display = rows.length <= visible.length ? 'none' : 'flex';
+        if ($('mAucShownInfo')) $('mAucShownInfo').textContent = visible.length + '/' + rows.length + '건';
+      }
+      list.innerHTML = visible.map(function (it) {
         var isFav = favs.has(it.id);
         var failBadge = it.failCount === 0
           ? '<span class="m-badge ok">신건</span>'
@@ -1060,6 +1113,10 @@
           +   '<div><span>매각기일</span><b>' + esc(it.saleDate) + '</b></div>'
           + '</div>'
           + remark
+          + '<div style="display:flex;gap:6px;margin-top:8px">'
+          +   '<a class="m-btn" href="' + buildMapUrl(it) + '" target="_blank" rel="noopener" style="flex:1;justify-content:center;height:28px;font-size:11.5px">📍 지도 ↗</a>'
+          +   '<a class="m-btn" href="' + buildPriceUrl(it) + '" target="_blank" rel="noopener" style="flex:1;justify-content:center;height:28px;font-size:11.5px">📊 시세·실거래 ↗</a>'
+          + '</div>'
           + '</div>';
       }).join('');
     }
@@ -1070,18 +1127,26 @@
         document.querySelectorAll('#mAucRegions [data-mreg]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
         reg = b.dataset.mreg;
+        mShowLimit = 60;
+        populateMSigungu();
         renderMAuc();
       });
     }
-    if ($('mAucQ')) $('mAucQ').addEventListener('input', renderMAuc);
-    if ($('mAucPriceRange')) $('mAucPriceRange').addEventListener('change', renderMAuc);
-    if ($('mAucAreaRange')) $('mAucAreaRange').addEventListener('change', renderMAuc);
-    if ($('mAucSort')) $('mAucSort').addEventListener('change', renderMAuc);
+    ['mAucSigungu', 'mAucQ', 'mAucPriceRange', 'mAucAreaRange', 'mAucSort'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener(id === 'mAucQ' ? 'input' : 'change', function () {
+        mShowLimit = 60;
+        renderMAuc();
+      });
+    });
+    if ($('mAucMoreBtn')) $('mAucMoreBtn').addEventListener('click', function () { mShowLimit += 60; renderMAuc(); });
+    if ($('mAucAllBtn')) $('mAucAllBtn').addEventListener('click', function () { mShowLimit = items.length || 99999; renderMAuc(); });
     if ($('mAucFavOnly')) {
       $('mAucFavOnly').addEventListener('click', function () {
         onlyFav = !onlyFav;
         $('mAucFavOnly').setAttribute('aria-pressed', String(onlyFav));
         $('mAucFavOnly').classList.toggle('primary', onlyFav);
+        mShowLimit = 60;
         renderMAuc();
       });
     }
@@ -1105,6 +1170,7 @@
         var base = b.textContent.replace(/\s*\d+$/, '').trim();
         b.textContent = base + ' ' + (counts[k] || 0);
       });
+      populateMSigungu();
       renderMAuc();
     }).catch(function () {
       if ($('mAucMeta')) $('mAucMeta').textContent = '경매 데이터를 불러오지 못했습니다.';
