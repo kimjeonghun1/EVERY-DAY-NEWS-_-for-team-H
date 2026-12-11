@@ -1385,8 +1385,8 @@
     <!-- 🔵 전문가·프로젝트용: 토목·구조 전문 스킬팩 자료실 -->
     <div class="card" id="aiPacksBox" style="margin-top:14px;border-color:rgba(29,78,216,0.32)">
       <div class="card-hd" style="flex-wrap:wrap;gap:8px">
-        <h2><span class="bar" style="background:#1d4ed8"></span>🔵 전문가·프로젝트용 — 토목·구조 스킬팩 자료실 <span class="badge">ZIP · 135개 SKILL.md</span></h2>
-        <span style="font-size:12px;color:var(--mute)">Claude · Gemini · GPT(Codex) 플랫폼별 독립 실행형 SKILL.md 전체 패키지</span>
+        <h2><span class="bar" style="background:#1d4ed8"></span>🔵 전문가·프로젝트용 — 토목·구조 스킬팩 자료실 <span class="badge">개별 SKILL.md · 135종</span></h2>
+        <span style="font-size:12px;color:var(--mute)">플랫폼(Claude · Gemini · GPT)을 선택해 필요한 스킬만 개별 복사·다운로드하세요</span>
       </div>
       <div class="card-bd ai-docs-grid" id="aiPacksList"></div>
     </div>
@@ -3080,6 +3080,49 @@
           + '</div>';
       }).join('');
     }
+    var packPlatState = {};
+    function renderPacks() {
+      var packsHost = $('aiPacksList');
+      if (!packsHost || !aiData) return;
+      var platLabels = { claude: 'Claude', gemini: 'Gemini', gpt: 'GPT' };
+      packsHost.innerHTML = (aiData.skillPacks || []).map(function (pk) {
+        var curPlat = packPlatState[pk.id] || 'claude';
+        var platMap = pk.platforms || {};
+        var list = platMap[curPlat] || [];
+        var platTabs = ['claude', 'gemini', 'gpt'].map(function (pl) {
+          var cnt = (platMap[pl] || []).length;
+          return '<button type="button" class="auc-chip ' + (pl === curPlat ? 'active' : '') + '" data-pack-id="' + esc(pk.id) + '" data-pack-plat="' + pl + '" style="padding:4px 10px;font-size:12px">' + platLabels[pl] + '<span class="cnt">' + cnt + '</span></button>';
+        }).join('');
+        var guidesHtml = (pk.guides || []).map(function (g) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:var(--primary-soft);border:1px solid var(--line)">'
+            + '<span style="font-size:11.5px;font-weight:600;color:var(--ink)">' + esc(g.title) + '</span>'
+            + '<div style="display:flex;gap:4px;flex:none">'
+            +   '<a class="auc-mini-btn" href="' + esc(g.path) + '" target="_blank" rel="noopener">보기 ↗</a>'
+            +   '<a class="auc-mini-btn" href="' + esc(g.path) + '" download="' + esc(g.filename) + '">↓</a>'
+            +   '<button type="button" class="auc-mini-btn" data-copy-md="' + esc(g.path) + '" data-copy-md-title="' + esc(g.title) + '" style="cursor:pointer">📋</button>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+        var rowsHtml = list.map(function (sk) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line)">'
+            + '<span style="font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(sk.title) + '">' + esc(sk.title) + '</span>'
+            + '<div style="display:flex;gap:4px;flex:none">'
+            +   '<a class="auc-mini-btn" href="' + esc(sk.path) + '" target="_blank" rel="noopener">보기 ↗</a>'
+            +   '<a class="auc-mini-btn" href="' + esc(sk.path) + '" download="' + esc(sk.filename) + '">↓ 다운</a>'
+            +   '<button type="button" class="auc-mini-btn" data-copy-md="' + esc(sk.path) + '" data-copy-md-title="' + esc(sk.title) + '" style="cursor:pointer">📋 복사</button>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+        return '<div style="padding:14px;border-radius:10px;background:var(--subtle);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px">'
+          + '<div><span class="badge" style="margin-bottom:4px">' + esc(pk.badge) + '</span><div style="font-size:14.5px;font-weight:700;color:var(--ink)">📚 ' + esc(pk.title) + '</div></div>'
+          + '<div style="font-size:12px;color:var(--sub);line-height:1.5">' + esc(pk.desc) + '</div>'
+          + '<div style="padding:8px 10px;border-radius:7px;background:var(--primary-soft);font-size:11.5px;color:var(--ink);line-height:1.5"><b>💡 사용법:</b> ' + esc(pk.howTo) + '</div>'
+          + (guidesHtml ? '<div style="display:flex;flex-direction:column;gap:4px">' + guidesHtml + '</div>' : '')
+          + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span style="font-size:11.5px;font-weight:700;color:var(--mute)">AI 선택:</span>' + platTabs + '</div>'
+          + '<div style="display:flex;flex-direction:column;gap:5px;max-height:360px;overflow-y:auto;padding-right:2px">' + rowsHtml + '</div>'
+          + '</div>';
+      }).join('');
+    }
     function initAiUi(data) {
       aiData = data;
       renderTools('homeAiTools', data.tools || []);
@@ -3121,29 +3164,7 @@
         }).join('');
       }
 
-      var packsHost = $('aiPacksList');
-      if (packsHost) {
-        packsHost.innerHTML = (data.skillPacks || []).map(function (pk) {
-          var samplesHtml = (pk.samples || []).map(function (sp) {
-            return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line)">'
-              + '<span style="font-size:12px;font-weight:600;color:var(--ink)">' + esc(sp.label) + '</span>'
-              + '<div style="display:flex;gap:4px;flex:none">'
-              +   '<a class="auc-mini-btn" href="' + esc(sp.path) + '" target="_blank" rel="noopener">보기 ↗</a>'
-              +   '<button type="button" class="auc-mini-btn" data-copy-md="' + esc(sp.path) + '" data-copy-md-title="' + esc(sp.label) + '" style="cursor:pointer">📋 복사</button>'
-              + '</div>'
-              + '</div>';
-          }).join('');
-          return '<div style="padding:14px;border-radius:10px;background:var(--subtle);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px">'
-            + '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">'
-            +   '<div><span class="badge" style="margin-bottom:4px">' + esc(pk.badge) + '</span><div style="font-size:14.5px;font-weight:700;color:var(--ink)">📦 ' + esc(pk.title) + '</div></div>'
-            +   '<a class="ctl primary" href="' + esc(pk.zipPath) + '" download="' + esc(pk.zipFilename) + '" style="height:30px;font-size:12px;flex:none">⬇ 전체 ZIP 다운로드</a>'
-            + '</div>'
-            + '<div style="font-size:12px;color:var(--sub);line-height:1.5">' + esc(pk.desc) + '</div>'
-            + '<div style="padding:8px 10px;border-radius:7px;background:var(--primary-soft);font-size:11.5px;color:var(--ink);line-height:1.5"><b>💡 적용법:</b> ' + esc(pk.howTo) + '</div>'
-            + '<div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:11.5px;font-weight:700;color:var(--mute)">대표 SKILL.md 바로 보기 · 복사 (압축 해제 전 미리 확인)</div>' + samplesHtml + '</div>'
-            + '</div>';
-        }).join('');
-      }
+      renderPacks();
 
       var tipsHost = $('aiTipsList');
       if (tipsHost) {
@@ -3162,6 +3183,12 @@
     }
 
     document.addEventListener('click', function (e) {
+      var packPlatBtn = e.target.closest('[data-pack-plat]');
+      if (packPlatBtn) {
+        packPlatState[packPlatBtn.dataset.packId] = packPlatBtn.dataset.packPlat;
+        renderPacks();
+        return;
+      }
       var lvlBtn = e.target.closest('[data-ailevel]');
       if (lvlBtn) {
         var lvl = lvlBtn.dataset.ailevel;

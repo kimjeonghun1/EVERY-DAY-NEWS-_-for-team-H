@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 17:00",
+  "updatedAt": "2026-12-11 17:05",
   "tools": [
     {
       "id": "chatgpt",
@@ -404,65 +404,842 @@
   "skillPacks": [
     {
       "id": "pack-research",
-      "badge": "76개 SKILL.md · 3대 AI 통합",
-      "title": "자료 심층조사 전문 스킬팩 (CLAUDE / GEMINI / GPT)",
-      "desc": "토목·구조공학 전문자료, 국내외 설계기준(KDS·Eurocode·AASHTO), 법령, 설계식 검증, 공법·사고사례 조사, 환각·허위출처 방지까지 24단계 독립 스킬 수록",
-      "zipPath": "./docs/packs/deep_research_skills_md.zip",
-      "zipFilename": "자료_심층조사용_md.zip",
-      "howTo": "압축을 풀면 CLAUDE / GEMINI / GPT 폴더가 나뉘어 있습니다. 사용 중인 AI 폴더의 SKILL.md를 채팅창에 첨부하거나 Claude Skills / Gemini Gem / Custom GPT 지침에 등록해 사용하세요.",
-      "samples": [
+      "badge": "24단계 · CLAUDE / GEMINI / GPT 개별 제공",
+      "title": "자료 심층조사 전문 스킬팩 (개별 선택)",
+      "desc": "토목·구조공학 전문자료, 국내외 설계기준(KDS·Eurocode·AASHTO), 법령, 설계식 검증, 공법·사고사례, 환각 방지까지 필요한 스킬만 골라 바로 복사·다운로드",
+      "howTo": "아래에서 사용 중인 AI(Claude / Gemini / GPT)를 고른 뒤 필요한 단계의 스킬을 [📋 복사]하거나 개별 [↓ 다운] 받아 채팅창/스킬에 등록하세요. (일괄 ZIP 다운로드는 비활성화됨)",
+      "guides": [
         {
-          "label": "📖 사용 안내 (README)",
-          "path": "./docs/packs/samples/research_readme.md"
+          "title": "📖 심층조사 전체 안내 (README)",
+          "path": "./docs/skills/research/common/readme.md",
+          "filename": "README.md"
         },
         {
-          "label": "📋 조사 양식 (TEMPLATES)",
-          "path": "./docs/packs/samples/research_templates.md"
+          "title": "📋 심층조사 보고서 템플릿",
+          "path": "./docs/skills/research/common/templates.md",
+          "filename": "RESEARCH_TEMPLATES.md"
         },
         {
-          "label": "01. 상세자료조사 총괄",
-          "path": "./docs/packs/samples/research_master_claude.md"
+          "title": "✅ 검증 기준서 (VALIDATION)",
+          "path": "./docs/skills/research/common/validation.md",
+          "filename": "VALIDATION.md"
         },
         {
-          "label": "11. 구조공학 전문조사",
-          "path": "./docs/packs/samples/research_structural_claude.md"
-        },
-        {
-          "label": "12. 국내외 설계기준·시방서",
-          "path": "./docs/packs/samples/research_code_claude.md"
+          "title": "🗂️ 폴더 구성 안내",
+          "path": "./docs/skills/research/common/folder_guide.md",
+          "filename": "한글_폴더_안내.md"
         }
-      ]
+      ],
+      "platforms": {
+        "claude": [
+          {
+            "num": "01",
+            "title": "01. 상세자료조사 총괄",
+            "path": "./docs/skills/research/claude/01_deep-research-master.md",
+            "filename": "CLAUDE_01_상세자료조사_총괄_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 조사범위 요구사항 분석",
+            "path": "./docs/skills/research/claude/02_research-scope-analysis.md",
+            "filename": "CLAUDE_02_조사범위_요구사항_분석_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 검색어 생성 확장",
+            "path": "./docs/skills/research/claude/03_research-query-generation.md",
+            "filename": "CLAUDE_03_검색어_생성_확장_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 다국어 전문자료 검색",
+            "path": "./docs/skills/research/claude/04_multilingual-research.md",
+            "filename": "CLAUDE_04_다국어_전문자료_검색_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 정밀 웹 검색",
+            "path": "./docs/skills/research/claude/05_advanced-web-search.md",
+            "filename": "CLAUDE_05_정밀_웹_검색_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 원본 자료 확보",
+            "path": "./docs/skills/research/claude/06_primary-source-retrieval.md",
+            "filename": "CLAUDE_06_원본_자료_확보_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 출처 신뢰성 적용성 검증",
+            "path": "./docs/skills/research/claude/07_source-credibility-check.md",
+            "filename": "CLAUDE_07_출처_신뢰성_적용성_검증_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 인용 DOI URL 검증",
+            "path": "./docs/skills/research/claude/08_citation-verification.md",
+            "filename": "CLAUDE_08_인용_DOI_URL_검증_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 참고문헌 후속연구 추적",
+            "path": "./docs/skills/research/claude/09_reference-chain-research.md",
+            "filename": "CLAUDE_09_참고문헌_후속연구_추적_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 토목공학 전문자료 조사",
+            "path": "./docs/skills/research/claude/10_civil-engineering-research.md",
+            "filename": "CLAUDE_10_토목공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 구조공학 전문자료 조사",
+            "path": "./docs/skills/research/claude/11_structural-engineering-research.md",
+            "filename": "CLAUDE_11_구조공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 국내외 설계기준 시방서 조사",
+            "path": "./docs/skills/research/claude/12_engineering-code-research.md",
+            "filename": "CLAUDE_12_국내외_설계기준_시방서_조사_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 법령 규정 행정지침 조사",
+            "path": "./docs/skills/research/claude/13_law-regulation-research.md",
+            "filename": "CLAUDE_13_법령_규정_행정지침_조사_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 학술논문 실험연구 조사",
+            "path": "./docs/skills/research/claude/14_academic-paper-research.md",
+            "filename": "CLAUDE_14_학술논문_실험연구_조사_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 설계식 이론식 검증",
+            "path": "./docs/skills/research/claude/15_engineering-formula-research.md",
+            "filename": "CLAUDE_15_설계식_이론식_검증_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 제조사 제품 재료 제원 조사",
+            "path": "./docs/skills/research/claude/16_product-specification-research.md",
+            "filename": "CLAUDE_16_제조사_제품_재료_제원_조사_SKILL.md"
+          },
+          {
+            "num": "17",
+            "title": "17. 공법 시공사례 조사",
+            "path": "./docs/skills/research/claude/17_construction-method-research.md",
+            "filename": "CLAUDE_17_공법_시공사례_조사_SKILL.md"
+          },
+          {
+            "num": "18",
+            "title": "18. 사고 파괴 실패사례 조사",
+            "path": "./docs/skills/research/claude/18_failure-case-research.md",
+            "filename": "CLAUDE_18_사고_파괴_실패사례_조사_SKILL.md"
+          },
+          {
+            "num": "19",
+            "title": "19. PDF 표 수식 도면 자료추출",
+            "path": "./docs/skills/research/claude/19_pdf-technical-data-extraction.md",
+            "filename": "CLAUDE_19_PDF_표_수식_도면_자료추출_SKILL.md"
+          },
+          {
+            "num": "20",
+            "title": "20. 다중자료 교차검증",
+            "path": "./docs/skills/research/claude/20_research-cross-validation.md",
+            "filename": "CLAUDE_20_다중자료_교차검증_SKILL.md"
+          },
+          {
+            "num": "21",
+            "title": "21. 상충근거 모순분석",
+            "path": "./docs/skills/research/claude/21_conflicting-evidence-analysis.md",
+            "filename": "CLAUDE_21_상충근거_모순분석_SKILL.md"
+          },
+          {
+            "num": "22",
+            "title": "22. 환각 허위출처 방지",
+            "path": "./docs/skills/research/claude/22_research-hallucination-prevention.md",
+            "filename": "CLAUDE_22_환각_허위출처_방지_SKILL.md"
+          },
+          {
+            "num": "23",
+            "title": "23. 원본자료 검색이력 관리",
+            "path": "./docs/skills/research/claude/23_research-data-management.md",
+            "filename": "CLAUDE_23_원본자료_검색이력_관리_SKILL.md"
+          },
+          {
+            "num": "24",
+            "title": "24. 최종 조사보고서 종합검수",
+            "path": "./docs/skills/research/claude/24_research-final-audit.md",
+            "filename": "CLAUDE_24_최종_조사보고서_종합검수_SKILL.md"
+          }
+        ],
+        "gemini": [
+          {
+            "num": "01",
+            "title": "01. 상세자료조사 총괄",
+            "path": "./docs/skills/research/gemini/01_deep-research-master.md",
+            "filename": "GEMINI_01_상세자료조사_총괄_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 조사범위 요구사항 분석",
+            "path": "./docs/skills/research/gemini/02_research-scope-analysis.md",
+            "filename": "GEMINI_02_조사범위_요구사항_분석_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 검색어 생성 확장",
+            "path": "./docs/skills/research/gemini/03_research-query-generation.md",
+            "filename": "GEMINI_03_검색어_생성_확장_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 다국어 전문자료 검색",
+            "path": "./docs/skills/research/gemini/04_multilingual-research.md",
+            "filename": "GEMINI_04_다국어_전문자료_검색_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 정밀 웹 검색",
+            "path": "./docs/skills/research/gemini/05_advanced-web-search.md",
+            "filename": "GEMINI_05_정밀_웹_검색_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 원본 자료 확보",
+            "path": "./docs/skills/research/gemini/06_primary-source-retrieval.md",
+            "filename": "GEMINI_06_원본_자료_확보_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 출처 신뢰성 적용성 검증",
+            "path": "./docs/skills/research/gemini/07_source-credibility-check.md",
+            "filename": "GEMINI_07_출처_신뢰성_적용성_검증_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 인용 DOI URL 검증",
+            "path": "./docs/skills/research/gemini/08_citation-verification.md",
+            "filename": "GEMINI_08_인용_DOI_URL_검증_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 참고문헌 후속연구 추적",
+            "path": "./docs/skills/research/gemini/09_reference-chain-research.md",
+            "filename": "GEMINI_09_참고문헌_후속연구_추적_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 토목공학 전문자료 조사",
+            "path": "./docs/skills/research/gemini/10_civil-engineering-research.md",
+            "filename": "GEMINI_10_토목공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 구조공학 전문자료 조사",
+            "path": "./docs/skills/research/gemini/11_structural-engineering-research.md",
+            "filename": "GEMINI_11_구조공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 국내외 설계기준 시방서 조사",
+            "path": "./docs/skills/research/gemini/12_engineering-code-research.md",
+            "filename": "GEMINI_12_국내외_설계기준_시방서_조사_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 법령 규정 행정지침 조사",
+            "path": "./docs/skills/research/gemini/13_law-regulation-research.md",
+            "filename": "GEMINI_13_법령_규정_행정지침_조사_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 학술논문 실험연구 조사",
+            "path": "./docs/skills/research/gemini/14_academic-paper-research.md",
+            "filename": "GEMINI_14_학술논문_실험연구_조사_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 설계식 이론식 검증",
+            "path": "./docs/skills/research/gemini/15_engineering-formula-research.md",
+            "filename": "GEMINI_15_설계식_이론식_검증_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 제조사 제품 재료 제원 조사",
+            "path": "./docs/skills/research/gemini/16_product-specification-research.md",
+            "filename": "GEMINI_16_제조사_제품_재료_제원_조사_SKILL.md"
+          },
+          {
+            "num": "17",
+            "title": "17. 공법 시공사례 조사",
+            "path": "./docs/skills/research/gemini/17_construction-method-research.md",
+            "filename": "GEMINI_17_공법_시공사례_조사_SKILL.md"
+          },
+          {
+            "num": "18",
+            "title": "18. 사고 파괴 실패사례 조사",
+            "path": "./docs/skills/research/gemini/18_failure-case-research.md",
+            "filename": "GEMINI_18_사고_파괴_실패사례_조사_SKILL.md"
+          },
+          {
+            "num": "19",
+            "title": "19. PDF 표 수식 도면 자료추출",
+            "path": "./docs/skills/research/gemini/19_pdf-technical-data-extraction.md",
+            "filename": "GEMINI_19_PDF_표_수식_도면_자료추출_SKILL.md"
+          },
+          {
+            "num": "20",
+            "title": "20. 다중자료 교차검증",
+            "path": "./docs/skills/research/gemini/20_research-cross-validation.md",
+            "filename": "GEMINI_20_다중자료_교차검증_SKILL.md"
+          },
+          {
+            "num": "21",
+            "title": "21. 상충근거 모순분석",
+            "path": "./docs/skills/research/gemini/21_conflicting-evidence-analysis.md",
+            "filename": "GEMINI_21_상충근거_모순분석_SKILL.md"
+          },
+          {
+            "num": "22",
+            "title": "22. 환각 허위출처 방지",
+            "path": "./docs/skills/research/gemini/22_research-hallucination-prevention.md",
+            "filename": "GEMINI_22_환각_허위출처_방지_SKILL.md"
+          },
+          {
+            "num": "23",
+            "title": "23. 원본자료 검색이력 관리",
+            "path": "./docs/skills/research/gemini/23_research-data-management.md",
+            "filename": "GEMINI_23_원본자료_검색이력_관리_SKILL.md"
+          },
+          {
+            "num": "24",
+            "title": "24. 최종 조사보고서 종합검수",
+            "path": "./docs/skills/research/gemini/24_research-final-audit.md",
+            "filename": "GEMINI_24_최종_조사보고서_종합검수_SKILL.md"
+          }
+        ],
+        "gpt": [
+          {
+            "num": "01",
+            "title": "01. 상세자료조사 총괄",
+            "path": "./docs/skills/research/gpt/01_deep-research-master.md",
+            "filename": "GPT_01_상세자료조사_총괄_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 조사범위 요구사항 분석",
+            "path": "./docs/skills/research/gpt/02_research-scope-analysis.md",
+            "filename": "GPT_02_조사범위_요구사항_분석_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 검색어 생성 확장",
+            "path": "./docs/skills/research/gpt/03_research-query-generation.md",
+            "filename": "GPT_03_검색어_생성_확장_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 다국어 전문자료 검색",
+            "path": "./docs/skills/research/gpt/04_multilingual-research.md",
+            "filename": "GPT_04_다국어_전문자료_검색_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 정밀 웹 검색",
+            "path": "./docs/skills/research/gpt/05_advanced-web-search.md",
+            "filename": "GPT_05_정밀_웹_검색_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 원본 자료 확보",
+            "path": "./docs/skills/research/gpt/06_primary-source-retrieval.md",
+            "filename": "GPT_06_원본_자료_확보_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 출처 신뢰성 적용성 검증",
+            "path": "./docs/skills/research/gpt/07_source-credibility-check.md",
+            "filename": "GPT_07_출처_신뢰성_적용성_검증_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 인용 DOI URL 검증",
+            "path": "./docs/skills/research/gpt/08_citation-verification.md",
+            "filename": "GPT_08_인용_DOI_URL_검증_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 참고문헌 후속연구 추적",
+            "path": "./docs/skills/research/gpt/09_reference-chain-research.md",
+            "filename": "GPT_09_참고문헌_후속연구_추적_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 토목공학 전문자료 조사",
+            "path": "./docs/skills/research/gpt/10_civil-engineering-research.md",
+            "filename": "GPT_10_토목공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 구조공학 전문자료 조사",
+            "path": "./docs/skills/research/gpt/11_structural-engineering-research.md",
+            "filename": "GPT_11_구조공학_전문자료_조사_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 국내외 설계기준 시방서 조사",
+            "path": "./docs/skills/research/gpt/12_engineering-code-research.md",
+            "filename": "GPT_12_국내외_설계기준_시방서_조사_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 법령 규정 행정지침 조사",
+            "path": "./docs/skills/research/gpt/13_law-regulation-research.md",
+            "filename": "GPT_13_법령_규정_행정지침_조사_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 학술논문 실험연구 조사",
+            "path": "./docs/skills/research/gpt/14_academic-paper-research.md",
+            "filename": "GPT_14_학술논문_실험연구_조사_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 설계식 이론식 검증",
+            "path": "./docs/skills/research/gpt/15_engineering-formula-research.md",
+            "filename": "GPT_15_설계식_이론식_검증_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 제조사 제품 재료 제원 조사",
+            "path": "./docs/skills/research/gpt/16_product-specification-research.md",
+            "filename": "GPT_16_제조사_제품_재료_제원_조사_SKILL.md"
+          },
+          {
+            "num": "17",
+            "title": "17. 공법 시공사례 조사",
+            "path": "./docs/skills/research/gpt/17_construction-method-research.md",
+            "filename": "GPT_17_공법_시공사례_조사_SKILL.md"
+          },
+          {
+            "num": "18",
+            "title": "18. 사고 파괴 실패사례 조사",
+            "path": "./docs/skills/research/gpt/18_failure-case-research.md",
+            "filename": "GPT_18_사고_파괴_실패사례_조사_SKILL.md"
+          },
+          {
+            "num": "19",
+            "title": "19. PDF 표 수식 도면 자료추출",
+            "path": "./docs/skills/research/gpt/19_pdf-technical-data-extraction.md",
+            "filename": "GPT_19_PDF_표_수식_도면_자료추출_SKILL.md"
+          },
+          {
+            "num": "20",
+            "title": "20. 다중자료 교차검증",
+            "path": "./docs/skills/research/gpt/20_research-cross-validation.md",
+            "filename": "GPT_20_다중자료_교차검증_SKILL.md"
+          },
+          {
+            "num": "21",
+            "title": "21. 상충근거 모순분석",
+            "path": "./docs/skills/research/gpt/21_conflicting-evidence-analysis.md",
+            "filename": "GPT_21_상충근거_모순분석_SKILL.md"
+          },
+          {
+            "num": "22",
+            "title": "22. 환각 허위출처 방지",
+            "path": "./docs/skills/research/gpt/22_research-hallucination-prevention.md",
+            "filename": "GPT_22_환각_허위출처_방지_SKILL.md"
+          },
+          {
+            "num": "23",
+            "title": "23. 원본자료 검색이력 관리",
+            "path": "./docs/skills/research/gpt/23_research-data-management.md",
+            "filename": "GPT_23_원본자료_검색이력_관리_SKILL.md"
+          },
+          {
+            "num": "24",
+            "title": "24. 최종 조사보고서 종합검수",
+            "path": "./docs/skills/research/gpt/24_research-final-audit.md",
+            "filename": "GPT_24_최종_조사보고서_종합검수_SKILL.md"
+          }
+        ]
+      }
     },
     {
       "id": "pack-translate",
-      "badge": "59개 SKILL.md · 한·영·베 전문",
-      "title": "토목공학 자료 번역·검수 스킬팩 (클로드 / 제미나이 / GPT)",
-      "desc": "토목·구조 설계서·도면·표·내역서의 한↔영, 한↔베 전문 번역, 스캔도면 판독, 좌우대조본 제작, 완역·수치기호·의미·조판·최종납품 판정 검수 + Gemini Gem 전용 버전 수록",
-      "zipPath": "./docs/packs/civil_translation_skills_md.zip",
-      "zipFilename": "토목공학_자료_번역용_MD.zip",
-      "howTo": "압축 해제 후 클로드용 / 제미나이용 / GPT용 폴더에서 필요한 단계(번역·표내역서·검수)의 SKILL.md를 올려 사용하세요. 원본 10~20쪽 단위로 끊어 작업하면 환각 없이 정확도가 극대화됩니다.",
-      "samples": [
+      "badge": "16~26단계 · 한·영·베 전문 번역·검수",
+      "title": "토목공학 자료 번역·검수 스킬팩 (개별 선택)",
+      "desc": "토목·구조 설계서·도면·표·내역서의 한↔영, 한↔베 번역, 스캔도면 판독, 좌우대조본 제작, 완역·수치·조판·최종판정 검수 (+ 제미나이 Gem 전용 포함)",
+      "howTo": "사용 중인 AI(Claude / Gemini / GPT)를 선택하고 필요한 번역·검수 단계 스킬만 하나씩 [📋 복사] 또는 [↓ 다운] 받아 사용하세요.",
+      "guides": [
         {
-          "label": "📖 전체 스킬 목록 (00)",
-          "path": "./docs/packs/samples/translate_catalog.md"
-        },
-        {
-          "label": "06. 영어→한국어 번역",
-          "path": "./docs/packs/samples/translate_en_ko_claude.md"
-        },
-        {
-          "label": "05. 베트남어→한국어 번역",
-          "path": "./docs/packs/samples/translate_vi_ko_claude.md"
-        },
-        {
-          "label": "09. 표·내역서 번역",
-          "path": "./docs/packs/samples/translate_boq_claude.md"
-        },
-        {
-          "label": "16. 최종 통합검수·판정",
-          "path": "./docs/packs/samples/translate_qa_final_claude.md"
+          "title": "📖 토목번역 전체 스킬 목록 (00)",
+          "path": "./docs/skills/translate/common/skill_list.md",
+          "filename": "00_토목번역_스킬목록.md"
         }
-      ]
+      ],
+      "platforms": {
+        "claude": [
+          {
+            "num": "01",
+            "title": "01. 준비 원본조사",
+            "path": "./docs/skills/translate/claude/skill_01.md",
+            "filename": "CLAUDE_01_준비_원본조사_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 준비 스캔도면판독",
+            "path": "./docs/skills/translate/claude/skill_02.md",
+            "filename": "CLAUDE_02_준비_스캔도면판독_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 준비 용어집관리",
+            "path": "./docs/skills/translate/claude/skill_03.md",
+            "filename": "CLAUDE_03_준비_용어집관리_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 준비 배치관리",
+            "path": "./docs/skills/translate/claude/skill_04.md",
+            "filename": "CLAUDE_04_준비_배치관리_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 번역 베트남어→한국어",
+            "path": "./docs/skills/translate/claude/skill_05.md",
+            "filename": "CLAUDE_05_번역_베트남어→한국어_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 번역 영어→한국어",
+            "path": "./docs/skills/translate/claude/skill_06.md",
+            "filename": "CLAUDE_06_번역_영어→한국어_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 번역 한국어→베트남어",
+            "path": "./docs/skills/translate/claude/skill_07.md",
+            "filename": "CLAUDE_07_번역_한국어→베트남어_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 번역 한국어→영어",
+            "path": "./docs/skills/translate/claude/skill_08.md",
+            "filename": "CLAUDE_08_번역_한국어→영어_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 번역 표내역서",
+            "path": "./docs/skills/translate/claude/skill_09.md",
+            "filename": "CLAUDE_09_번역_표내역서_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 제작 원본양식번역본",
+            "path": "./docs/skills/translate/claude/skill_10.md",
+            "filename": "CLAUDE_10_제작_원본양식번역본_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 제작 좌우대조본",
+            "path": "./docs/skills/translate/claude/skill_11.md",
+            "filename": "CLAUDE_11_제작_좌우대조본_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 검수 완역",
+            "path": "./docs/skills/translate/claude/skill_12.md",
+            "filename": "CLAUDE_12_검수_완역_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 검수 수치기호",
+            "path": "./docs/skills/translate/claude/skill_13.md",
+            "filename": "CLAUDE_13_검수_수치기호_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 검수 의미",
+            "path": "./docs/skills/translate/claude/skill_14.md",
+            "filename": "CLAUDE_14_검수_의미_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 검수 조판",
+            "path": "./docs/skills/translate/claude/skill_15.md",
+            "filename": "CLAUDE_15_검수_조판_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 검수 최종판정",
+            "path": "./docs/skills/translate/claude/skill_16.md",
+            "filename": "CLAUDE_16_검수_최종판정_SKILL.md"
+          }
+        ],
+        "gemini": [
+          {
+            "num": "01",
+            "title": "01. 준비 원본조사",
+            "path": "./docs/skills/translate/gemini/skill_01.md",
+            "filename": "GEMINI_01_준비_원본조사_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 준비 스캔도면판독",
+            "path": "./docs/skills/translate/gemini/skill_02.md",
+            "filename": "GEMINI_02_준비_스캔도면판독_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 준비 용어집관리",
+            "path": "./docs/skills/translate/gemini/skill_03.md",
+            "filename": "GEMINI_03_준비_용어집관리_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 준비 배치관리",
+            "path": "./docs/skills/translate/gemini/skill_04.md",
+            "filename": "GEMINI_04_준비_배치관리_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 번역 베트남어→한국어",
+            "path": "./docs/skills/translate/gemini/skill_05.md",
+            "filename": "GEMINI_05_번역_베트남어→한국어_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 번역 영어→한국어",
+            "path": "./docs/skills/translate/gemini/skill_06.md",
+            "filename": "GEMINI_06_번역_영어→한국어_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 번역 한국어→베트남어",
+            "path": "./docs/skills/translate/gemini/skill_07.md",
+            "filename": "GEMINI_07_번역_한국어→베트남어_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 번역 한국어→영어",
+            "path": "./docs/skills/translate/gemini/skill_08.md",
+            "filename": "GEMINI_08_번역_한국어→영어_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 번역 표내역서",
+            "path": "./docs/skills/translate/gemini/skill_09.md",
+            "filename": "GEMINI_09_번역_표내역서_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 제작 원본양식번역본",
+            "path": "./docs/skills/translate/gemini/skill_10.md",
+            "filename": "GEMINI_10_제작_원본양식번역본_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 제작 좌우대조본",
+            "path": "./docs/skills/translate/gemini/skill_11.md",
+            "filename": "GEMINI_11_제작_좌우대조본_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 검수 완역",
+            "path": "./docs/skills/translate/gemini/skill_12.md",
+            "filename": "GEMINI_12_검수_완역_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 검수 수치기호",
+            "path": "./docs/skills/translate/gemini/skill_13.md",
+            "filename": "GEMINI_13_검수_수치기호_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 검수 의미",
+            "path": "./docs/skills/translate/gemini/skill_14.md",
+            "filename": "GEMINI_14_검수_의미_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 검수 조판",
+            "path": "./docs/skills/translate/gemini/skill_15.md",
+            "filename": "GEMINI_15_검수_조판_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 검수 최종판정",
+            "path": "./docs/skills/translate/gemini/skill_16.md",
+            "filename": "GEMINI_16_검수_최종판정_SKILL.md"
+          },
+          {
+            "num": "17",
+            "title": "17. 제미나이 교차검수",
+            "path": "./docs/skills/translate/gemini/skill_17.md",
+            "filename": "GEMINI_17_제미나이_교차검수_SKILL.md"
+          },
+          {
+            "num": "18",
+            "title": "18. 제미나이 지적수정재검",
+            "path": "./docs/skills/translate/gemini/skill_18.md",
+            "filename": "GEMINI_18_제미나이_지적수정재검_SKILL.md"
+          },
+          {
+            "num": "19",
+            "title": "19. 제미나이 도면검수",
+            "path": "./docs/skills/translate/gemini/skill_19.md",
+            "filename": "GEMINI_19_제미나이_도면검수_SKILL.md"
+          },
+          {
+            "num": "20",
+            "title": "20. 제미나이 전체일관성검수",
+            "path": "./docs/skills/translate/gemini/skill_20.md",
+            "filename": "GEMINI_20_제미나이_전체일관성검수_SKILL.md"
+          },
+          {
+            "num": "21",
+            "title": "21. 제미나이 CLI배치실행",
+            "path": "./docs/skills/translate/gemini/skill_21.md",
+            "filename": "GEMINI_21_제미나이_CLI배치실행_SKILL.md"
+          },
+          {
+            "num": "22",
+            "title": "22. Gem 번역 베트남어→한국어",
+            "path": "./docs/skills/translate/gemini/skill_22.md",
+            "filename": "GEMINI_22_Gem_번역_베트남어→한국어_SKILL.md"
+          },
+          {
+            "num": "23",
+            "title": "23. Gem 번역 영어→한국어",
+            "path": "./docs/skills/translate/gemini/skill_23.md",
+            "filename": "GEMINI_23_Gem_번역_영어→한국어_SKILL.md"
+          },
+          {
+            "num": "24",
+            "title": "24. Gem 번역 한국어→베트남어",
+            "path": "./docs/skills/translate/gemini/skill_24.md",
+            "filename": "GEMINI_24_Gem_번역_한국어→베트남어_SKILL.md"
+          },
+          {
+            "num": "25",
+            "title": "25. Gem 번역 한국어→영어",
+            "path": "./docs/skills/translate/gemini/skill_25.md",
+            "filename": "GEMINI_25_Gem_번역_한국어→영어_SKILL.md"
+          },
+          {
+            "num": "26",
+            "title": "26. Gem 번역검수",
+            "path": "./docs/skills/translate/gemini/skill_26.md",
+            "filename": "GEMINI_26_Gem_번역검수_SKILL.md"
+          }
+        ],
+        "gpt": [
+          {
+            "num": "01",
+            "title": "01. 준비 원본조사",
+            "path": "./docs/skills/translate/gpt/skill_01.md",
+            "filename": "GPT_01_준비_원본조사_SKILL.md"
+          },
+          {
+            "num": "02",
+            "title": "02. 준비 스캔도면판독",
+            "path": "./docs/skills/translate/gpt/skill_02.md",
+            "filename": "GPT_02_준비_스캔도면판독_SKILL.md"
+          },
+          {
+            "num": "03",
+            "title": "03. 준비 용어집관리",
+            "path": "./docs/skills/translate/gpt/skill_03.md",
+            "filename": "GPT_03_준비_용어집관리_SKILL.md"
+          },
+          {
+            "num": "04",
+            "title": "04. 준비 배치관리",
+            "path": "./docs/skills/translate/gpt/skill_04.md",
+            "filename": "GPT_04_준비_배치관리_SKILL.md"
+          },
+          {
+            "num": "05",
+            "title": "05. 번역 베트남어→한국어",
+            "path": "./docs/skills/translate/gpt/skill_05.md",
+            "filename": "GPT_05_번역_베트남어→한국어_SKILL.md"
+          },
+          {
+            "num": "06",
+            "title": "06. 번역 영어→한국어",
+            "path": "./docs/skills/translate/gpt/skill_06.md",
+            "filename": "GPT_06_번역_영어→한국어_SKILL.md"
+          },
+          {
+            "num": "07",
+            "title": "07. 번역 한국어→베트남어",
+            "path": "./docs/skills/translate/gpt/skill_07.md",
+            "filename": "GPT_07_번역_한국어→베트남어_SKILL.md"
+          },
+          {
+            "num": "08",
+            "title": "08. 번역 한국어→영어",
+            "path": "./docs/skills/translate/gpt/skill_08.md",
+            "filename": "GPT_08_번역_한국어→영어_SKILL.md"
+          },
+          {
+            "num": "09",
+            "title": "09. 번역 표내역서",
+            "path": "./docs/skills/translate/gpt/skill_09.md",
+            "filename": "GPT_09_번역_표내역서_SKILL.md"
+          },
+          {
+            "num": "10",
+            "title": "10. 제작 원본양식번역본",
+            "path": "./docs/skills/translate/gpt/skill_10.md",
+            "filename": "GPT_10_제작_원본양식번역본_SKILL.md"
+          },
+          {
+            "num": "11",
+            "title": "11. 제작 좌우대조본",
+            "path": "./docs/skills/translate/gpt/skill_11.md",
+            "filename": "GPT_11_제작_좌우대조본_SKILL.md"
+          },
+          {
+            "num": "12",
+            "title": "12. 검수 완역",
+            "path": "./docs/skills/translate/gpt/skill_12.md",
+            "filename": "GPT_12_검수_완역_SKILL.md"
+          },
+          {
+            "num": "13",
+            "title": "13. 검수 수치기호",
+            "path": "./docs/skills/translate/gpt/skill_13.md",
+            "filename": "GPT_13_검수_수치기호_SKILL.md"
+          },
+          {
+            "num": "14",
+            "title": "14. 검수 의미",
+            "path": "./docs/skills/translate/gpt/skill_14.md",
+            "filename": "GPT_14_검수_의미_SKILL.md"
+          },
+          {
+            "num": "15",
+            "title": "15. 검수 조판",
+            "path": "./docs/skills/translate/gpt/skill_15.md",
+            "filename": "GPT_15_검수_조판_SKILL.md"
+          },
+          {
+            "num": "16",
+            "title": "16. 검수 최종판정",
+            "path": "./docs/skills/translate/gpt/skill_16.md",
+            "filename": "GPT_16_검수_최종판정_SKILL.md"
+          }
+        ]
+      }
     }
   ]
 }

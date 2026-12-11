@@ -519,7 +519,7 @@
     </div>
 
     <div class="m-card" id="mAiPacksBox">
-      <div class="m-card-hd"><span>🔵 전문가용 — 토목·구조 스킬팩</span><span class="m-badge">ZIP · 135종</span></div>
+      <div class="m-card-hd"><span>🔵 전문가용 — 토목·구조 스킬팩</span><span class="m-badge">개별 135종</span></div>
       <div id="mAiPacksList"></div>
     </div>
 
@@ -1281,6 +1281,36 @@
       }).join('');
     }
 
+    var mPackPlatState = {};
+    function renderMPacks() {
+      if (!$('mAiPacksList') || !mAiData) return;
+      var platLabels = { claude: 'Claude', gemini: 'Gemini', gpt: 'GPT' };
+      $('mAiPacksList').innerHTML = (mAiData.skillPacks || []).map(function (pk) {
+        var curPlat = mPackPlatState[pk.id] || 'claude';
+        var platMap = pk.platforms || {};
+        var list = platMap[curPlat] || [];
+        var platTabs = ['claude', 'gemini', 'gpt'].map(function (pl) {
+          return '<button type="button" class="m-chip" data-mpack-id="' + esc(pk.id) + '" data-mpack-plat="' + pl + '" aria-pressed="' + (pl === curPlat ? 'true' : 'false') + '">' + platLabels[pl] + ' ' + (platMap[pl] || []).length + '</button>';
+        }).join('');
+        var rowsHtml = list.map(function (sk) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-radius:7px;background:var(--subtle);border:1px solid var(--line)">'
+            + '<span style="font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(sk.title) + '</span>'
+            + '<div style="display:flex;gap:4px;flex:none">'
+            +   '<a class="m-btn" href="' + esc(sk.path) + '" download="' + esc(sk.filename) + '" style="height:24px;padding:0 7px;font-size:11px">↓</a>'
+            +   '<button type="button" class="m-btn primary" data-mcopymd="' + esc(sk.path) + '" style="height:24px;padding:0 8px;font-size:11px">📋 복사</button>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+        return '<div class="m-item">'
+          + '<div class="m-meta"><span class="m-badge">' + esc(pk.badge) + '</span></div>'
+          + '<div class="m-ititle" style="font-size:13.5px">📚 ' + esc(pk.title) + '</div>'
+          + '<div class="m-isum" style="-webkit-line-clamp:3">' + esc(pk.desc) + '</div>'
+          + '<div class="m-chips" style="margin:8px 0 6px">' + platTabs + '</div>'
+          + '<div style="display:flex;flex-direction:column;gap:5px;max-height:280px;overflow-y:auto">' + rowsHtml + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
     fetch('./data/ai_prompts.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       mAiData = d;
@@ -1310,20 +1340,7 @@
             + '</div>';
         }).join('');
       }
-      if ($('mAiPacksList')) {
-        $('mAiPacksList').innerHTML = (d.skillPacks || []).map(function (pk) {
-          var sampleBtns = (pk.samples || []).slice(0, 4).map(function (sp) {
-            return '<button type="button" class="m-btn" data-mcopymd="' + esc(sp.path) + '" style="height:26px;font-size:11px">📋 ' + esc(sp.label) + '</button>';
-          }).join('');
-          return '<div class="m-item">'
-            + '<div class="m-meta"><span class="m-badge">' + esc(pk.badge) + '</span></div>'
-            + '<div class="m-ititle" style="font-size:13.5px">📦 ' + esc(pk.title) + '</div>'
-            + '<div class="m-isum" style="-webkit-line-clamp:3">' + esc(pk.desc) + '</div>'
-            + '<div style="margin-top:8px"><a class="m-btn primary" href="' + esc(pk.zipPath) + '" download="' + esc(pk.zipFilename) + '" style="width:100%;justify-content:center;height:32px;font-size:12px">⬇ 전체 ZIP 다운로드</a></div>'
-            + '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">' + sampleBtns + '</div>'
-            + '</div>';
-        }).join('');
-      }
+      renderMPacks();
       if ($('mAiCatBar')) {
         var cats = ['전체'];
         (d.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
@@ -1345,6 +1362,12 @@
 
     if ($('mAiSearch')) $('mAiSearch').addEventListener('input', renderMAiPrompts);
     document.addEventListener('click', function (e) {
+      var mpBtn = e.target.closest('[data-mpack-plat]');
+      if (mpBtn) {
+        mPackPlatState[mpBtn.dataset.mpackId] = mpBtn.dataset.mpackPlat;
+        renderMPacks();
+        return;
+      }
       var lvlBtn = e.target.closest('[data-mailevel]');
       if (lvlBtn) {
         var lv = lvlBtn.dataset.mailevel;
