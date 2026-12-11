@@ -922,10 +922,15 @@
       return m ? Number(m[1].replace(/,/g, '')) : null;
     }
     try {
-      var cached = JSON.parse(sessionStorage.getItem(sk) || 'null');
-      if (cached && typeof cached.today === 'number' && typeof cached.total === 'number') { showMVisits(cached.today, cached.total); return; }
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('notrack') === '1') localStorage.setItem('briefing-vb-ignore', '1');
+      else if (qs.get('notrack') === '0') localStorage.removeItem('briefing-vb-ignore');
+      var isIgn = localStorage.getItem('briefing-vb-ignore') === '1';
+
       var last = JSON.parse(localStorage.getItem('briefing-vb-kst-last') || 'null');
       if (last && typeof last.total === 'number') showMVisits(last.day === td ? last.today : 0, last.total);
+      if (isIgn) return;
+      if (last && last.day === td && typeof last.today === 'number' && typeof last.total === 'number') return;
     } catch (e) {}
     var basePath = encodeURIComponent('https://kimjeonghun1.github.io/EVERY-DAY-NEWS-_-for-team-H/');
     var dayPath = encodeURIComponent('https://kimjeonghun1.github.io/EVERY-DAY-NEWS-_-for-team-H/day-' + td);
@@ -938,7 +943,7 @@
       var todayVal = t !== null ? t : 1, totalVal = tot !== null ? (tot + BASE_TOTAL) : BASE_TOTAL;
       showMVisits(todayVal, totalVal);
       var val = JSON.stringify({ day: td, today: todayVal, total: totalVal });
-      try { sessionStorage.setItem(sk, val); localStorage.setItem('briefing-vb-kst-last', val); } catch (e) {}
+      try { localStorage.setItem('briefing-vb-kst-last', val); } catch (e) {}
     });
   })();
 

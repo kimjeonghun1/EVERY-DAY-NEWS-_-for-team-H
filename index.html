@@ -2599,9 +2599,9 @@
     }).finally(function () { $('reqSend').disabled = false; $('reqSend').textContent = '문의 보내기'; });
   });
 
-  /* ───────── 방문자 카운터 (KST 자정 초기화 + 누적 62명 이어서 합산) ───────── */
+  /* ───────── 방문자 카운터 (KST 자정 초기화 · 기기당 하루 1회 · ?notrack=1 영구 제외) ───────── */
   (function () {
-    var todayStr = kstToday(), sk = 'briefing-vb-kst-' + todayStr, BASE_TOTAL = 62;
+    var todayStr = kstToday(), LAST_KEY = 'briefing-vb-kst-last', IGN_KEY = 'briefing-vb-ignore', BASE_TOTAL = 62;
     function showVisits(today, total) {
       if ($('visitToday')) $('visitToday').textContent = fmt(today);
       if ($('visitTotal')) $('visitTotal').textContent = fmt(total);
@@ -2611,14 +2611,21 @@
       var m = String(svg || '').match(/<title>[^:]*:\s*([\d,]+)<\/title>/i);
       return m ? Number(m[1].replace(/,/g, '')) : null;
     }
+    var isIgnored = false;
     try {
-      var cached = JSON.parse(sessionStorage.getItem(sk) || 'null');
-      if (cached && typeof cached.today === 'number' && typeof cached.total === 'number') {
-        showVisits(cached.today, cached.total);
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('notrack') === '1') localStorage.setItem(IGN_KEY, '1');
+      else if (qs.get('notrack') === '0') localStorage.removeItem(IGN_KEY);
+      isIgnored = localStorage.getItem(IGN_KEY) === '1';
+
+      var last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+      if (last && typeof last.total === 'number') {
+        showVisits(last.day === todayStr ? last.today : 0, last.total);
+      }
+      if (isIgnored) return;
+      if (last && last.day === todayStr && typeof last.today === 'number' && typeof last.total === 'number') {
         return;
       }
-      var last = JSON.parse(localStorage.getItem('briefing-vb-kst-last') || 'null');
-      if (last && typeof last.total === 'number') showVisits(last.day === todayStr ? last.today : 0, last.total);
     } catch (e) {}
     var basePath = encodeURIComponent('https://kimjeonghun1.github.io/EVERY-DAY-NEWS-_-for-team-H/');
     var dayPath = encodeURIComponent('https://kimjeonghun1.github.io/EVERY-DAY-NEWS-_-for-team-H/day-' + todayStr);
@@ -2632,7 +2639,7 @@
       var totalVal = tot !== null ? (tot + BASE_TOTAL) : BASE_TOTAL;
       showVisits(todayVal, totalVal);
       var val = JSON.stringify({ day: todayStr, today: todayVal, total: totalVal });
-      try { sessionStorage.setItem(sk, val); localStorage.setItem('briefing-vb-kst-last', val); } catch (e) {}
+      try { localStorage.setItem(LAST_KEY, val); } catch (e) {}
     });
   })();
 
