@@ -1272,22 +1272,69 @@
 
   <!-- ================= 8. AI 활용 가이드 ================= -->
   <section class="page" id="page-ai" hidden>
+    <!-- 📖 최상단 사용법 안내 박스 -->
     <div class="card" style="margin-bottom:14px">
       <div class="card-hd">
+        <h2><span class="bar"></span>📖 AI 활용 탭 사용법 <span class="badge">처음 오신 분 필독</span></h2>
+        <span style="font-size:12px;color:var(--mute)">초급자는 빈칸 양식(.md), 익숙한 분은 실무 프롬프트를 바로 쓰세요</span>
+      </div>
+      <div class="card-bd" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <div style="padding:12px 14px;border-radius:9px;background:var(--ok-soft);border:1px solid rgba(21,128,61,0.22);font-size:12.5px;line-height:1.65;color:var(--ink)">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--ok)">🟢 초급자용 사용법 (MD 파일 몰라도 OK!)</div>
+          <div>1. 아래 <b>초급자용 양식</b>에서 <b>[다운로드]</b>를 누릅니다. (또는 <b>[📋 MD 복사]</b> 후 바로 붙여넣기)</div>
+          <div>2. ChatGPT · Claude · Gemini 채팅창에 받은 <code>.md</code> 파일을 끌어다 놓고 전송합니다.</div>
+          <div>3. AI가 <b>"작업 이유 / 목적 / 담당 부분 / 완료 시점"</b> 같은 빈칸을 띄워주면 거기만 채워 답장합니다.</div>
+          <div>4. 글로 쓰기 어려운 도면·사진·표는 빈칸에 <b><code>이미지1 참조</code></b>, <b><code>파일1 참조</code></b>처럼 적고 함께 첨부하면 됩니다!</div>
+        </div>
+        <div style="padding:12px 14px;border-radius:9px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.22);font-size:12.5px;line-height:1.65;color:var(--ink)">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;color:#7c3aed">🟣 중급자 이상용 사용법 (실무 프롬프트 바로 복붙)</div>
+          <div>1. 아래 <b>중급자 이상용</b> 영역에서 필요한 카테고리(보고서·MIDAS·엑셀·CAD·범용)를 선택합니다.</div>
+          <div>2. 카드 하단의 <b>[📋 프롬프트 복사]</b>를 누르고 <b>[AI 열기 ↗]</b> 버튼으로 이동해 그대로 붙여넣습니다.</div>
+          <div>3. 프롬프트 안의 <code>[여기에 내용 입력]</code> 부분만 본인 메모나 자료로 바꿔서 전송합니다.</div>
+          <div>4. <b>보안 팁:</b> 발주처 개인정보나 민감한 계약 금액 등은 가명·예시로 바꿔 입력하는 것을 권장합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-hd" style="flex-wrap:wrap;gap:8px">
         <h2><span class="bar"></span>AI 툴 바로가기 <span class="badge">상황별 추천</span></h2>
-        <span class="mono" id="aiMeta" style="font-size:11.5px;color:var(--mute)">불러오는 중...</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap" id="aiLevelTabs">
+          <button type="button" class="auc-chip active" data-ailevel="all">전체 보기</button>
+          <button type="button" class="auc-chip" data-ailevel="beginner">🟢 초급자용 (빈칸 양식 .md)</button>
+          <button type="button" class="auc-chip" data-ailevel="advanced">🟣 중급자 이상용 (프롬프트 21종)</button>
+          <span class="mono" id="aiMeta" style="font-size:11.5px;color:var(--mute);margin-left:4px">불러오는 중...</span>
+        </div>
       </div>
       <div class="card-bd">
         <div class="ai-tools-row" id="aiPageTools"></div>
       </div>
     </div>
 
-    <div class="grid-main">
+    <!-- 🟢 초급자용: 빈칸만 채우는 대화형 MD 양식 -->
+    <div class="card" id="aiBeginnerBox" style="margin-bottom:14px;border-color:rgba(21,128,61,0.35)">
+      <div class="card-hd" style="flex-wrap:wrap;gap:8px">
+        <h2><span class="bar" style="background:var(--ok)"></span>🟢 초급자용 — 빈칸만 채우는 대화형 양식 (.md) <span class="badge ok">MD 몰라도 OK</span></h2>
+        <span style="font-size:12px;color:var(--mute)">파일을 AI에 올리면 뭘 적어야 할지 AI가 먼저 물어봐 줍니다</span>
+      </div>
+      <div class="card-bd" style="display:flex;flex-direction:column;gap:10px">
+        <div style="padding:10px 12px;border-radius:8px;background:var(--ok-soft);border:1px solid rgba(21,128,61,0.22);font-size:12px;color:var(--ink);line-height:1.6">
+          <b>💡 3단계 사용법:</b>
+          ① 아래 양식에서 <b>[다운로드]</b> 클릭 (또는 <b>[📋 MD 복사]</b>) →
+          ② ChatGPT · Claude · Gemini 채팅창에 파일 끌어다 놓기 →
+          ③ AI가 띄워주는 <b>빈칸만 채워서</b> 전송! (글로 쓰기 어려운 도면·사진·표는 <code>이미지1 참조</code>처럼 적고 함께 첨부)
+        </div>
+        <div id="aiDocsList" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"></div>
+      </div>
+    </div>
+
+    <!-- 🟣 중급자 이상용: 실무 프롬프트 21종 + 실전 팁 5선 -->
+    <div class="grid-main" id="aiAdvancedBox">
       <div class="stack">
         <div class="card">
           <div class="card-hd" style="flex-wrap:wrap;gap:8px">
-            <h2><span class="bar"></span>구조부 실무 프롬프트 모음 <span class="badge">클릭 복사</span></h2>
-            <input type="search" id="aiSearch" class="auc-input" style="max-width:260px" placeholder="프롬프트 검색 (MIDAS, 엑셀, 메일...)" />
+            <h2><span class="bar" style="background:#7c3aed"></span>🟣 중급자 이상용 — 실무 프롬프트 모음 <span class="badge">클릭 복사</span></h2>
+            <input type="search" id="aiSearch" class="auc-input" style="max-width:260px" placeholder="프롬프트 검색 (MIDAS, 엑셀, 메일, PPT...)" />
           </div>
           <div class="auc-filters" id="aiCatBar" style="gap:6px"></div>
           <div class="card-bd">
@@ -1297,21 +1344,6 @@
       </div>
 
       <aside class="stack">
-        <div class="card">
-          <div class="card-hd">
-            <h3><span class="bar"></span>AI 대화형 양식 (.md) · 발표자료 검수 <span class="badge">빈칸 채우기</span></h3>
-          </div>
-          <div class="card-bd" style="display:flex;flex-direction:column;gap:8px">
-            <div style="padding:9px 11px;border-radius:8px;background:var(--primary-soft);border:1px solid var(--line);font-size:11.5px;color:var(--ink);line-height:1.55">
-              <b>💡 MD 파일 처음 쓰시는 분 (3단계 사용법)</b><br/>
-              ① 아래 <b>[다운로드]</b> 클릭 (또는 <b>[복사]</b> 후 AI 창에 바로 붙여넣기)<br/>
-              ② ChatGPT · Claude · Gemini 채팅창에 파일 끌어다 놓기<br/>
-              ③ AI가 띄워주는 <b>빈칸만 채워서</b> 전송! (도면·사진은 <code>이미지1 참조</code>로 함께 첨부)
-            </div>
-            <div id="aiDocsList" style="display:flex;flex-direction:column;gap:8px"></div>
-          </div>
-        </div>
-
         <div class="card">
           <div class="card-hd">
             <h3><span class="bar"></span>구조부 실전 AI 활용 팁 5선 <span class="badge ok">Codex 추천</span></h3>
@@ -3010,6 +3042,15 @@
     }
 
     document.addEventListener('click', function (e) {
+      var lvlBtn = e.target.closest('[data-ailevel]');
+      if (lvlBtn) {
+        var lvl = lvlBtn.dataset.ailevel;
+        document.querySelectorAll('#aiLevelTabs [data-ailevel]').forEach(function (b) { b.classList.remove('active'); });
+        lvlBtn.classList.add('active');
+        if ($('aiBeginnerBox')) $('aiBeginnerBox').hidden = (lvl === 'advanced');
+        if ($('aiAdvancedBox')) $('aiAdvancedBox').hidden = (lvl === 'beginner');
+        return;
+      }
       var mdBtn = e.target.closest('[data-copy-md]');
       if (mdBtn) {
         var mdPath = mdBtn.dataset.copyMd;
