@@ -3091,6 +3091,9 @@
         if (activeCat !== '전체') {
           if (activeCat.indexOf('GRP:') === 0) {
             if (p.group !== activeCat.slice(4)) return false;
+          } else if (activeCat.indexOf('SUB:') === 0) {
+            var parts = activeCat.slice(4).split('|');
+            if (p.group !== parts[0] || p.category !== parts[1]) return false;
           } else if (p.category !== activeCat) {
             return false;
           }
@@ -3108,7 +3111,7 @@
       grid.innerHTML = list.map(function (p) {
         return '<div class="ai-pcard">'
           + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
-          +   '<span class="auc-badge">' + esc(p.category) + '</span>'
+          +   '<span class="auc-badge">' + esc((p.group ? p.group + ' · ' : '') + p.category) + '</span>'
           +   '<span class="mono" style="font-size:11px;color:var(--mute)">' + esc(p.recommendedTool) + ' · ' + esc(p.sourceAi) + '</span>'
           + '</div>'
           + '<div style="font-size:14px;font-weight:700;color:var(--ink)">' + esc(p.title) + '</div>'
@@ -3197,7 +3200,7 @@
           htmlParts.push('<span class="tab-sep" aria-hidden="true"></span>');
           htmlParts.push('<button type="button" class="ai-grp-pill" data-grp="' + g + '" data-aicat="GRP:' + g + '">' + g + ' ' + gItems.length + '</button>');
           subOrder.forEach(function (sub) {
-            htmlParts.push('<button type="button" class="auc-chip" data-grp="' + g + '" data-aicat="' + esc(sub) + '">' + esc(sub) + '<span class="cnt">' + subCounts[sub] + '</span></button>');
+            htmlParts.push('<button type="button" class="auc-chip" data-grp="' + g + '" data-aicat="SUB:' + g + '|' + esc(sub) + '">' + esc(sub) + '<span class="cnt">' + subCounts[sub] + '</span></button>');
           });
         });
         catBar.innerHTML = htmlParts.join('');

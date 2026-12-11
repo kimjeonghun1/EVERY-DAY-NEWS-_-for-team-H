@@ -1256,6 +1256,9 @@
         if (mAiCat !== '전체') {
           if (mAiCat.indexOf('GRP:') === 0) {
             if (p.group !== mAiCat.slice(4)) return false;
+          } else if (mAiCat.indexOf('SUB:') === 0) {
+            var parts = mAiCat.slice(4).split('|');
+            if (p.group !== parts[0] || p.category !== parts[1]) return false;
           } else if (p.category !== mAiCat) {
             return false;
           }
@@ -1273,7 +1276,7 @@
       $('mAiPromptList').innerHTML = list.map(function (p) {
         return '<div class="m-item">'
           + '<div class="m-meta" style="justify-content:space-between">'
-          +   '<span class="m-badge">' + esc(p.category) + '</span>'
+          +   '<span class="m-badge">' + esc((p.group ? p.group + ' · ' : '') + p.category) + '</span>'
           +   '<span class="mono">' + esc(p.recommendedTool.split(',')[0]) + ' · ' + esc(p.sourceAi) + '</span>'
           + '</div>'
           + '<div class="m-ititle">' + esc(p.title) + '</div>'
@@ -1357,7 +1360,7 @@
           gItems.forEach(function (p) { if (!subCnt[p.category]) subOrder.push(p.category); subCnt[p.category] = (subCnt[p.category] || 0) + 1; });
           parts.push('<button type="button" class="m-chip" data-maicat="GRP:' + g + '" aria-pressed="false" style="border-color:' + grpColors[g] + ';color:' + grpColors[g] + ';font-weight:700">● ' + g + ' ' + gItems.length + '</button>');
           subOrder.forEach(function (s) {
-            parts.push('<button type="button" class="m-chip" data-maicat="' + esc(s) + '" aria-pressed="false" style="border-color:' + grpColors[g] + '">' + esc(s) + ' ' + subCnt[s] + '</button>');
+            parts.push('<button type="button" class="m-chip" data-maicat="SUB:' + g + '|' + esc(s) + '" aria-pressed="false" style="border-color:' + grpColors[g] + '">' + esc(s) + ' ' + subCnt[s] + '</button>');
           });
         });
         $('mAiCatBar').innerHTML = parts.join('');
