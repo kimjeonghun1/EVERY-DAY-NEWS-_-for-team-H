@@ -418,6 +418,41 @@
   .auc-chip:hover { border-color: var(--primary); color: var(--ink); }
   .auc-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .auc-chip .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.85; margin-left: 4px; }
+  /* AI 카테고리 그룹 컬러 (메인 탭과 동일 패턴: 토목 블루 / 건축 오렌지 / 일반 틸) */
+  .ai-grp-pill {
+    font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.14s var(--ease);
+  }
+  .ai-grp-pill[data-grp="토목"] { color: #1d4ed8; background: rgba(37, 99, 235, 0.12); }
+  .ai-grp-pill[data-grp="토목"].active { background: #1d4ed8; color: #fff; }
+  .ai-grp-pill[data-grp="건축"] { color: #c2410c; background: rgba(234, 88, 12, 0.12); }
+  .ai-grp-pill[data-grp="건축"].active { background: #c2410c; color: #fff; }
+  .ai-grp-pill[data-grp="일반"] { color: #0f766e; background: rgba(13, 148, 136, 0.12); }
+  .ai-grp-pill[data-grp="일반"].active { background: #0f766e; color: #fff; }
+  [data-theme="dark"] .ai-grp-pill[data-grp="토목"] { color: #93c5fd; background: rgba(59, 130, 246, 0.20); }
+  [data-theme="dark"] .ai-grp-pill[data-grp="토목"].active { background: #2563eb; color: #fff; }
+  [data-theme="dark"] .ai-grp-pill[data-grp="건축"] { color: #fdba74; background: rgba(249, 115, 22, 0.20); }
+  [data-theme="dark"] .ai-grp-pill[data-grp="건축"].active { background: #ea580c; color: #fff; }
+  [data-theme="dark"] .ai-grp-pill[data-grp="일반"] { color: #5eead4; background: rgba(20, 184, 166, 0.20); }
+  [data-theme="dark"] .ai-grp-pill[data-grp="일반"].active { background: #0d9488; color: #fff; }
+
+  .auc-chip[data-grp="토목"] { color: #1e40af; background: rgba(37, 99, 235, 0.06); border-color: rgba(37, 99, 235, 0.18); }
+  .auc-chip[data-grp="토목"]:hover { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; border-color: #2563eb; }
+  .auc-chip[data-grp="토목"].active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  [data-theme="dark"] .auc-chip[data-grp="토목"] { color: #93c5fd; background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.26); }
+  [data-theme="dark"] .auc-chip[data-grp="토목"].active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+  .auc-chip[data-grp="건축"] { color: #9a3412; background: rgba(234, 88, 12, 0.07); border-color: rgba(234, 88, 12, 0.20); }
+  .auc-chip[data-grp="건축"]:hover { background: rgba(234, 88, 12, 0.15); color: #c2410c; border-color: #ea580c; }
+  .auc-chip[data-grp="건축"].active { background: #c2410c; border-color: #c2410c; color: #fff; }
+  [data-theme="dark"] .auc-chip[data-grp="건축"] { color: #fdba74; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.28); }
+  [data-theme="dark"] .auc-chip[data-grp="건축"].active { background: #ea580c; border-color: #f97316; color: #fff; }
+
+  .auc-chip[data-grp="일반"] { color: #0f766e; background: rgba(13, 148, 136, 0.06); border-color: rgba(13, 148, 136, 0.18); }
+  .auc-chip[data-grp="일반"]:hover { background: rgba(13, 148, 136, 0.14); color: #115e59; border-color: #0d9488; }
+  .auc-chip[data-grp="일반"].active { background: #0f766e; border-color: #0f766e; color: #fff; }
+  [data-theme="dark"] .auc-chip[data-grp="일반"] { color: #5eead4; background: rgba(20, 184, 166, 0.10); border-color: rgba(20, 184, 166, 0.24); }
+  [data-theme="dark"] .auc-chip[data-grp="일반"].active { background: #0d9488; border-color: #14b8a6; color: #fff; }
   .auc-filters {
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--subtle);
@@ -3053,9 +3088,15 @@
       if (!grid) return;
       var q = ($('aiSearch') ? $('aiSearch').value : '').trim().toLowerCase();
       var list = (aiData.prompts || []).filter(function (p) {
-        if (activeCat !== '전체' && p.category !== activeCat) return false;
+        if (activeCat !== '전체') {
+          if (activeCat.indexOf('GRP:') === 0) {
+            if (p.group !== activeCat.slice(4)) return false;
+          } else if (p.category !== activeCat) {
+            return false;
+          }
+        }
         if (q) {
-          var hay = (p.title + ' ' + p.desc + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
+          var hay = (p.title + ' ' + p.desc + ' ' + (p.group || '') + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
@@ -3142,11 +3183,24 @@
 
       var catBar = $('aiCatBar');
       if (catBar) {
-        var cats = ['전체'];
-        (data.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
-        catBar.innerHTML = cats.map(function (c) {
-          return '<button type="button" class="auc-chip ' + (c === '전체' ? 'active' : '') + '" data-aicat="' + esc(c) + '">' + esc(c) + '</button>';
-        }).join('');
+        var grpOrder = ['토목', '건축', '일반'];
+        var htmlParts = ['<button type="button" class="auc-chip active" data-aicat="전체">전체<span class="cnt">' + (data.prompts || []).length + '</span></button>'];
+        grpOrder.forEach(function (g) {
+          var gItems = (data.prompts || []).filter(function (p) { return p.group === g; });
+          if (!gItems.length) return;
+          var subCounts = {};
+          var subOrder = [];
+          gItems.forEach(function (p) {
+            if (!subCounts[p.category]) subOrder.push(p.category);
+            subCounts[p.category] = (subCounts[p.category] || 0) + 1;
+          });
+          htmlParts.push('<span class="tab-sep" aria-hidden="true"></span>');
+          htmlParts.push('<button type="button" class="ai-grp-pill" data-grp="' + g + '" data-aicat="GRP:' + g + '">' + g + ' ' + gItems.length + '</button>');
+          subOrder.forEach(function (sub) {
+            htmlParts.push('<button type="button" class="auc-chip" data-grp="' + g + '" data-aicat="' + esc(sub) + '">' + esc(sub) + '<span class="cnt">' + subCounts[sub] + '</span></button>');
+          });
+        });
+        catBar.innerHTML = htmlParts.join('');
       }
 
       var docsHost = $('aiDocsList');

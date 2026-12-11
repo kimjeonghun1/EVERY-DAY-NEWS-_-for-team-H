@@ -1253,9 +1253,15 @@
       if (!mAiData || !$('mAiPromptList')) return;
       var q = ($('mAiSearch') ? $('mAiSearch').value : '').trim().toLowerCase();
       var list = (mAiData.prompts || []).filter(function (p) {
-        if (mAiCat !== '전체' && p.category !== mAiCat) return false;
+        if (mAiCat !== '전체') {
+          if (mAiCat.indexOf('GRP:') === 0) {
+            if (p.group !== mAiCat.slice(4)) return false;
+          } else if (p.category !== mAiCat) {
+            return false;
+          }
+        }
         if (q) {
-          var hay = (p.title + ' ' + p.desc + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
+          var hay = (p.title + ' ' + p.desc + ' ' + (p.group || '') + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
@@ -1341,11 +1347,20 @@
       }
       renderMPacks();
       if ($('mAiCatBar')) {
-        var cats = ['전체'];
-        (d.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
-        $('mAiCatBar').innerHTML = cats.map(function (c) {
-          return '<button type="button" class="m-chip" data-maicat="' + esc(c) + '" aria-pressed="' + (c === '전체' ? 'true' : 'false') + '">' + esc(c) + '</button>';
-        }).join('');
+        var grpOrder = ['토목', '건축', '일반'];
+        var grpColors = { '토목': '#1d4ed8', '건축': '#c2410c', '일반': '#0f766e' };
+        var parts = ['<button type="button" class="m-chip" data-maicat="전체" aria-pressed="true">전체 ' + (d.prompts || []).length + '</button>'];
+        grpOrder.forEach(function (g) {
+          var gItems = (d.prompts || []).filter(function (p) { return p.group === g; });
+          if (!gItems.length) return;
+          var subOrder = [], subCnt = {};
+          gItems.forEach(function (p) { if (!subCnt[p.category]) subOrder.push(p.category); subCnt[p.category] = (subCnt[p.category] || 0) + 1; });
+          parts.push('<button type="button" class="m-chip" data-maicat="GRP:' + g + '" aria-pressed="false" style="border-color:' + grpColors[g] + ';color:' + grpColors[g] + ';font-weight:700">● ' + g + ' ' + gItems.length + '</button>');
+          subOrder.forEach(function (s) {
+            parts.push('<button type="button" class="m-chip" data-maicat="' + esc(s) + '" aria-pressed="false" style="border-color:' + grpColors[g] + '">' + esc(s) + ' ' + subCnt[s] + '</button>');
+          });
+        });
+        $('mAiCatBar').innerHTML = parts.join('');
       }
       if ($('mAiTipsList')) {
         $('mAiTipsList').innerHTML = (d.tips || []).map(function (t, i) {
