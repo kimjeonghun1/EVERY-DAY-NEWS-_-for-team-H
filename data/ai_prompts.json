@@ -568,28 +568,7 @@
       "title": "자료 심층조사 전문 스킬팩 (개별 선택)",
       "desc": "토목·구조공학 전문자료, 국내외 설계기준(KDS·Eurocode·AASHTO), 법령, 설계식 검증, 공법·사고사례, 환각 방지까지 필요한 스킬만 골라 바로 복사·다운로드",
       "howTo": "아래에서 사용 중인 AI(Claude / Gemini / GPT)를 고른 뒤 필요한 단계의 스킬을 [📋 복사]하거나 개별 [↓ 다운] 받아 채팅창/스킬에 등록하세요. (일괄 ZIP 다운로드는 비활성화됨)",
-      "guides": [
-        {
-          "title": "📖 심층조사 전체 안내 (README)",
-          "path": "./docs/skills/research/common/readme.md",
-          "filename": "README.md"
-        },
-        {
-          "title": "📋 심층조사 보고서 템플릿",
-          "path": "./docs/skills/research/common/templates.md",
-          "filename": "RESEARCH_TEMPLATES.md"
-        },
-        {
-          "title": "✅ 검증 기준서 (VALIDATION)",
-          "path": "./docs/skills/research/common/validation.md",
-          "filename": "VALIDATION.md"
-        },
-        {
-          "title": "🗂️ 폴더 구성 안내",
-          "path": "./docs/skills/research/common/folder_guide.md",
-          "filename": "한글_폴더_안내.md"
-        }
-      ],
+      "guides": [],
       "platforms": {
         "claude": [
           {
