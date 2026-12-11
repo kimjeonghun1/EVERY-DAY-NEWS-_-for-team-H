@@ -3112,14 +3112,15 @@
         return '<div class="ai-pcard">'
           + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
           +   '<span class="auc-badge">' + esc((p.group ? p.group + ' · ' : '') + p.category) + '</span>'
-          +   '<span class="mono" style="font-size:11px;color:var(--mute)">' + esc(p.recommendedTool) + ' · ' + esc(p.sourceAi) + '</span>'
           + '</div>'
           + '<div style="font-size:14px;font-weight:700;color:var(--ink)">' + esc(p.title) + '</div>'
           + '<div style="font-size:12px;color:var(--sub)">' + esc(p.desc) + '</div>'
           + '<div class="ai-pcode">' + esc(p.prompt) + '</div>'
-          + '<div style="display:flex;gap:6px;margin-top:auto">'
+          + '<div style="display:flex;gap:5px;margin-top:auto;flex-wrap:wrap;align-items:center">'
           +   '<button type="button" class="ctl primary" data-copy-pid="' + esc(p.id) + '" style="flex:1;justify-content:center;height:30px;font-size:12px">📋 프롬프트 복사</button>'
-          +   '<a class="ctl" href="' + esc(p.toolUrl || 'https://chatgpt.com/') + '" target="_blank" rel="noopener" style="height:30px;font-size:12px">AI 열기 ↗</a>'
+          +   '<a class="auc-mini-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" style="height:28px;padding:0 8px">GPT ↗</a>'
+          +   '<a class="auc-mini-btn" href="https://claude.ai/" target="_blank" rel="noopener" style="height:28px;padding:0 8px">Claude ↗</a>'
+          +   '<a class="auc-mini-btn" href="https://gemini.google.com/" target="_blank" rel="noopener" style="height:28px;padding:0 8px">Gemini ↗</a>'
           + '</div>'
           + '</div>';
       }).join('');
@@ -3178,7 +3179,7 @@
         var qList = (data.prompts || []).filter(function (p) { return p.quick; }).slice(0, 6);
         quickHost.innerHTML = qList.map(function (p) {
           return '<button type="button" class="ai-qbtn" data-copy-pid="' + esc(p.id) + '">'
-            + '<div class="ai-qbtn-t"><span>📋 ' + esc(p.title) + '</span><span class="badge" style="font-size:10px">' + esc(p.recommendedTool.split(',')[0]) + '</span></div>'
+            + '<div class="ai-qbtn-t"><span>📋 ' + esc(p.title) + '</span><span class="badge" style="font-size:10px">' + esc(p.group || p.category) + '</span></div>'
             + '<div class="ai-qbtn-d">' + esc(p.desc) + '</div>'
             + '</button>';
         }).join('');
