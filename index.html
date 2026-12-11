@@ -1329,8 +1329,9 @@
         <h2><span class="bar"></span>AI 툴 바로가기 <span class="badge">상황별 추천</span></h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap" id="aiLevelTabs">
           <button type="button" class="auc-chip active" data-ailevel="all">전체 보기</button>
-          <button type="button" class="auc-chip" data-ailevel="beginner">🟢 초급자용 (빈칸 양식 .md)</button>
-          <button type="button" class="auc-chip" data-ailevel="advanced">🟣 중급자 이상용 (프롬프트 21종)</button>
+          <button type="button" class="auc-chip" data-ailevel="beginner">🟢 초급자용 (.md 6종)</button>
+          <button type="button" class="auc-chip" data-ailevel="advanced">🟣 중급자 이상용 (27종)</button>
+          <button type="button" class="auc-chip" data-ailevel="packs">🔵 전문 스킬팩 (심층조사·번역)</button>
           <span class="mono" id="aiMeta" style="font-size:11.5px;color:var(--mute);margin-left:4px">불러오는 중...</span>
         </div>
       </div>
@@ -1379,6 +1380,15 @@
           <div class="card-bd" id="aiTipsList" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
       </aside>
+    </div>
+
+    <!-- 🔵 전문가·프로젝트용: 토목·구조 전문 스킬팩 자료실 -->
+    <div class="card" id="aiPacksBox" style="margin-top:14px;border-color:rgba(29,78,216,0.32)">
+      <div class="card-hd" style="flex-wrap:wrap;gap:8px">
+        <h2><span class="bar" style="background:#1d4ed8"></span>🔵 전문가·프로젝트용 — 토목·구조 스킬팩 자료실 <span class="badge">ZIP · 135개 SKILL.md</span></h2>
+        <span style="font-size:12px;color:var(--mute)">Claude · Gemini · GPT(Codex) 플랫폼별 독립 실행형 SKILL.md 전체 패키지</span>
+      </div>
+      <div class="card-bd ai-docs-grid" id="aiPacksList"></div>
     </div>
   </section>
 
@@ -3074,7 +3084,7 @@
       aiData = data;
       renderTools('homeAiTools', data.tools || []);
       renderTools('aiPageTools', data.tools || []);
-      if ($('aiMeta')) $('aiMeta').textContent = '프롬프트 ' + (data.prompts || []).length + '종 · 실전 팁 ' + (data.tips || []).length + '선';
+      if ($('aiMeta')) $('aiMeta').textContent = '초급 ' + (data.docs || []).length + '종 · 프롬프트 ' + (data.prompts || []).length + '종 · 스킬팩 ' + (data.skillPacks || []).length + '종';
 
       var quickHost = $('homeAiQuick');
       if (quickHost) {
@@ -3111,6 +3121,30 @@
         }).join('');
       }
 
+      var packsHost = $('aiPacksList');
+      if (packsHost) {
+        packsHost.innerHTML = (data.skillPacks || []).map(function (pk) {
+          var samplesHtml = (pk.samples || []).map(function (sp) {
+            return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line)">'
+              + '<span style="font-size:12px;font-weight:600;color:var(--ink)">' + esc(sp.label) + '</span>'
+              + '<div style="display:flex;gap:4px;flex:none">'
+              +   '<a class="auc-mini-btn" href="' + esc(sp.path) + '" target="_blank" rel="noopener">보기 ↗</a>'
+              +   '<button type="button" class="auc-mini-btn" data-copy-md="' + esc(sp.path) + '" data-copy-md-title="' + esc(sp.label) + '" style="cursor:pointer">📋 복사</button>'
+              + '</div>'
+              + '</div>';
+          }).join('');
+          return '<div style="padding:14px;border-radius:10px;background:var(--subtle);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px">'
+            + '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">'
+            +   '<div><span class="badge" style="margin-bottom:4px">' + esc(pk.badge) + '</span><div style="font-size:14.5px;font-weight:700;color:var(--ink)">📦 ' + esc(pk.title) + '</div></div>'
+            +   '<a class="ctl primary" href="' + esc(pk.zipPath) + '" download="' + esc(pk.zipFilename) + '" style="height:30px;font-size:12px;flex:none">⬇ 전체 ZIP 다운로드</a>'
+            + '</div>'
+            + '<div style="font-size:12px;color:var(--sub);line-height:1.5">' + esc(pk.desc) + '</div>'
+            + '<div style="padding:8px 10px;border-radius:7px;background:var(--primary-soft);font-size:11.5px;color:var(--ink);line-height:1.5"><b>💡 적용법:</b> ' + esc(pk.howTo) + '</div>'
+            + '<div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:11.5px;font-weight:700;color:var(--mute)">대표 SKILL.md 바로 보기 · 복사 (압축 해제 전 미리 확인)</div>' + samplesHtml + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
       var tipsHost = $('aiTipsList');
       if (tipsHost) {
         tipsHost.innerHTML = (data.tips || []).map(function (t, i) {
@@ -3133,8 +3167,9 @@
         var lvl = lvlBtn.dataset.ailevel;
         document.querySelectorAll('#aiLevelTabs [data-ailevel]').forEach(function (b) { b.classList.remove('active'); });
         lvlBtn.classList.add('active');
-        if ($('aiBeginnerBox')) $('aiBeginnerBox').hidden = (lvl === 'advanced');
-        if ($('aiAdvancedBox')) $('aiAdvancedBox').hidden = (lvl === 'beginner');
+        if ($('aiBeginnerBox')) $('aiBeginnerBox').hidden = (lvl !== 'all' && lvl !== 'beginner');
+        if ($('aiAdvancedBox')) $('aiAdvancedBox').hidden = (lvl !== 'all' && lvl !== 'advanced');
+        if ($('aiPacksBox')) $('aiPacksBox').hidden = (lvl !== 'all' && lvl !== 'packs');
         return;
       }
       var mdBtn = e.target.closest('[data-copy-md]');

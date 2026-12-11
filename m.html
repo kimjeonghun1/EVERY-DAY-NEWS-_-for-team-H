@@ -508,13 +508,19 @@
 
     <div class="m-chips" id="mAiLevelTabs">
       <button type="button" class="m-chip" data-mailevel="all" aria-pressed="true">전체</button>
-      <button type="button" class="m-chip" data-mailevel="beginner" aria-pressed="false">🟢 초급자 (.md 4종)</button>
-      <button type="button" class="m-chip" data-mailevel="advanced" aria-pressed="false">🟣 중급자 (21종)</button>
+      <button type="button" class="m-chip" data-mailevel="beginner" aria-pressed="false">🟢 초급자 (.md 6종)</button>
+      <button type="button" class="m-chip" data-mailevel="advanced" aria-pressed="false">🟣 중급자 (27종)</button>
+      <button type="button" class="m-chip" data-mailevel="packs" aria-pressed="false">🔵 전문 스킬팩</button>
     </div>
 
     <div class="m-card" id="mAiBeginnerBox">
-      <div class="m-card-hd"><span>🟢 초급자용 — 빈칸 채우기 양식 (.md)</span><span class="m-badge ok">4종</span></div>
+      <div class="m-card-hd"><span>🟢 초급자용 — 빈칸 채우기 양식 (.md)</span><span class="m-badge ok">6종</span></div>
       <div id="mAiDocsList"></div>
+    </div>
+
+    <div class="m-card" id="mAiPacksBox">
+      <div class="m-card-hd"><span>🔵 전문가용 — 토목·구조 스킬팩</span><span class="m-badge">ZIP · 135종</span></div>
+      <div id="mAiPacksList"></div>
     </div>
 
     <div id="mAiAdvancedBox">
@@ -1304,6 +1310,20 @@
             + '</div>';
         }).join('');
       }
+      if ($('mAiPacksList')) {
+        $('mAiPacksList').innerHTML = (d.skillPacks || []).map(function (pk) {
+          var sampleBtns = (pk.samples || []).slice(0, 4).map(function (sp) {
+            return '<button type="button" class="m-btn" data-mcopymd="' + esc(sp.path) + '" style="height:26px;font-size:11px">📋 ' + esc(sp.label) + '</button>';
+          }).join('');
+          return '<div class="m-item">'
+            + '<div class="m-meta"><span class="m-badge">' + esc(pk.badge) + '</span></div>'
+            + '<div class="m-ititle" style="font-size:13.5px">📦 ' + esc(pk.title) + '</div>'
+            + '<div class="m-isum" style="-webkit-line-clamp:3">' + esc(pk.desc) + '</div>'
+            + '<div style="margin-top:8px"><a class="m-btn primary" href="' + esc(pk.zipPath) + '" download="' + esc(pk.zipFilename) + '" style="width:100%;justify-content:center;height:32px;font-size:12px">⬇ 전체 ZIP 다운로드</a></div>'
+            + '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">' + sampleBtns + '</div>'
+            + '</div>';
+        }).join('');
+      }
       if ($('mAiCatBar')) {
         var cats = ['전체'];
         (d.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
@@ -1330,8 +1350,9 @@
         var lv = lvlBtn.dataset.mailevel;
         document.querySelectorAll('#mAiLevelTabs [data-mailevel]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         lvlBtn.setAttribute('aria-pressed', 'true');
-        if ($('mAiBeginnerBox')) $('mAiBeginnerBox').hidden = (lv === 'advanced');
-        if ($('mAiAdvancedBox')) $('mAiAdvancedBox').hidden = (lv === 'beginner');
+        if ($('mAiBeginnerBox')) $('mAiBeginnerBox').hidden = (lv !== 'all' && lv !== 'beginner');
+        if ($('mAiAdvancedBox')) $('mAiAdvancedBox').hidden = (lv !== 'all' && lv !== 'advanced');
+        if ($('mAiPacksBox')) $('mAiPacksBox').hidden = (lv !== 'all' && lv !== 'packs');
         return;
       }
       var catBtn = e.target.closest('[data-maicat]');
