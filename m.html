@@ -507,8 +507,7 @@
     </div>
 
     <div class="m-chips" id="mAiLevelTabs">
-      <button type="button" class="m-chip" data-mailevel="all" aria-pressed="true">전체</button>
-      <button type="button" class="m-chip" data-mailevel="beginner" aria-pressed="false">🟢 초급자 (.md 7종)</button>
+      <button type="button" class="m-chip" data-mailevel="beginner" aria-pressed="true">🟢 초급자 (.md 7종)</button>
       <button type="button" class="m-chip" data-mailevel="advanced" aria-pressed="false">🟣 중급자 (41종)</button>
       <button type="button" class="m-chip" data-mailevel="packs" aria-pressed="false">🔵 전문 스킬팩</button>
     </div>
@@ -518,12 +517,12 @@
       <div id="mAiDocsList"></div>
     </div>
 
-    <div class="m-card" id="mAiPacksBox">
+    <div class="m-card" id="mAiPacksBox" hidden style="display:none">
       <div class="m-card-hd"><span>🔵 전문가용 — 토목·구조 스킬팩</span><span class="m-badge">개별 135종</span></div>
       <div id="mAiPacksList"></div>
     </div>
 
-    <div id="mAiAdvancedBox">
+    <div id="mAiAdvancedBox" hidden style="display:none">
       <div class="m-search">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="mAiSearch" placeholder="프롬프트 검색 (MIDAS, 엑셀, 메일, PPT...)" autocomplete="off" />
@@ -1373,9 +1372,14 @@
         var lv = lvlBtn.dataset.mailevel;
         document.querySelectorAll('#mAiLevelTabs [data-mailevel]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         lvlBtn.setAttribute('aria-pressed', 'true');
-        if ($('mAiBeginnerBox')) $('mAiBeginnerBox').hidden = (lv !== 'all' && lv !== 'beginner');
-        if ($('mAiAdvancedBox')) $('mAiAdvancedBox').hidden = (lv !== 'all' && lv !== 'advanced');
-        if ($('mAiPacksBox')) $('mAiPacksBox').hidden = (lv !== 'all' && lv !== 'packs');
+        var mBoxes = { beginner: $('mAiBeginnerBox'), advanced: $('mAiAdvancedBox'), packs: $('mAiPacksBox') };
+        Object.keys(mBoxes).forEach(function (k) {
+          var el = mBoxes[k];
+          if (!el) return;
+          var show = (k === lv);
+          el.hidden = !show;
+          el.style.display = show ? '' : 'none';
+        });
         return;
       }
       var catBtn = e.target.closest('[data-maicat]');

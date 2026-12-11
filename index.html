@@ -1329,8 +1329,7 @@
       <div class="card-hd" style="flex-wrap:wrap;gap:8px">
         <h2><span class="bar"></span>AI 툴 바로가기 <span class="badge">상황별 추천</span></h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap" id="aiLevelTabs">
-          <button type="button" class="auc-chip active" data-ailevel="all">전체 보기</button>
-          <button type="button" class="auc-chip" data-ailevel="beginner">🟢 초급자용 (.md 7종)</button>
+          <button type="button" class="auc-chip active" data-ailevel="beginner">🟢 초급자용 (.md 7종)</button>
           <button type="button" class="auc-chip" data-ailevel="advanced">🟣 중급자 이상용 (41종)</button>
           <button type="button" class="auc-chip" data-ailevel="packs">🔵 전문 스킬팩 (심층조사·번역)</button>
           <span class="mono" id="aiMeta" style="font-size:11.5px;color:var(--mute);margin-left:4px">불러오는 중...</span>
@@ -1358,8 +1357,8 @@
       </div>
     </div>
 
-    <!-- 🟣 중급자 이상용: 실무 프롬프트 21종 + 실전 팁 5선 -->
-    <div class="grid-main" id="aiAdvancedBox">
+    <!-- 🟣 중급자 이상용: 실무 프롬프트 41종 + 실전 팁 5선 -->
+    <div class="grid-main" id="aiAdvancedBox" hidden style="display:none">
       <div class="stack">
         <div class="card">
           <div class="card-hd" style="flex-wrap:wrap;gap:8px">
@@ -1384,7 +1383,7 @@
     </div>
 
     <!-- 🔵 전문가·프로젝트용: 토목·구조 전문 스킬팩 자료실 -->
-    <div class="card" id="aiPacksBox" style="margin-top:14px;border-color:rgba(29,78,216,0.32)">
+    <div class="card" id="aiPacksBox" hidden style="display:none;margin-top:14px;border-color:rgba(29,78,216,0.32)">
       <div class="card-hd" style="flex-wrap:wrap;gap:8px">
         <h2><span class="bar" style="background:#1d4ed8"></span>🔵 전문가·프로젝트용 — 토목·구조 스킬팩 자료실 <span class="badge">개별 SKILL.md · 135종</span></h2>
         <span style="font-size:12px;color:var(--mute)">플랫폼(Claude · Gemini · GPT)을 선택해 필요한 스킬만 개별 복사·다운로드하세요</span>
@@ -3195,9 +3194,14 @@
         var lvl = lvlBtn.dataset.ailevel;
         document.querySelectorAll('#aiLevelTabs [data-ailevel]').forEach(function (b) { b.classList.remove('active'); });
         lvlBtn.classList.add('active');
-        if ($('aiBeginnerBox')) $('aiBeginnerBox').hidden = (lvl !== 'all' && lvl !== 'beginner');
-        if ($('aiAdvancedBox')) $('aiAdvancedBox').hidden = (lvl !== 'all' && lvl !== 'advanced');
-        if ($('aiPacksBox')) $('aiPacksBox').hidden = (lvl !== 'all' && lvl !== 'packs');
+        var boxes = { beginner: $('aiBeginnerBox'), advanced: $('aiAdvancedBox'), packs: $('aiPacksBox') };
+        Object.keys(boxes).forEach(function (k) {
+          var el = boxes[k];
+          if (!el) return;
+          var show = (k === lvl);
+          el.hidden = !show;
+          el.style.display = show ? '' : 'none';
+        });
         return;
       }
       var mdBtn = e.target.closest('[data-copy-md]');
