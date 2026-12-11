@@ -420,6 +420,52 @@
   }
   .auc-fail.hot { background: var(--up-soft); color: var(--up); }
   .auc-date { font-family: var(--mono); font-size: 12px; text-align: center; white-space: nowrap; }
+  /* ───────── AI 퀵런처 & AI 활용 탭 ───────── */
+  .ai-tools-row {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  }
+  .ai-tool-btn {
+    display: flex; flex-direction: column; gap: 2px; padding: 9px 11px;
+    border-radius: 9px; border: 1px solid var(--line); background: var(--subtle);
+    text-decoration: none; transition: all 0.15s var(--ease);
+  }
+  .ai-tool-btn:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+  .ai-tool-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--ink); }
+  .ai-tool-role { font-size: 11px; color: var(--sub); }
+  .ai-quick-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .ai-qbtn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--panel); text-align: left; cursor: pointer;
+    transition: all 0.15s var(--ease);
+  }
+  .ai-qbtn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .ai-qbtn-t { font-size: 12.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; }
+  .ai-qbtn-d { font-size: 11px; color: var(--mute); line-height: 1.35; }
+  .ai-cards-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+  .ai-pcard {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .ai-pcode {
+    font-size: 12px; line-height: 1.55; color: var(--sub); background: var(--subtle);
+    border: 1px solid var(--line); border-radius: 7px; padding: 9px 10px;
+    white-space: pre-wrap; max-height: 128px; overflow-y: auto;
+  }
+  .ai-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    z-index: 999; padding: 9px 16px; border-radius: 999px;
+    background: var(--primary); color: #fff; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-m); pointer-events: none;
+  }
+  @media (max-width: 960px) {
+    .ai-tools-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ai-quick-grid, .ai-cards-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -456,6 +502,7 @@
       <button class="tab-btn" role="tab" data-tab="kbo" aria-selected="false">프로야구 (KBO)</button>
       <button class="tab-btn" role="tab" data-tab="culture" aria-selected="false">음원, 영화 순위</button>
       <button class="tab-btn" role="tab" data-tab="auction" aria-selected="false">아파트 경매</button>
+      <button class="tab-btn" role="tab" data-tab="ai" aria-selected="false">AI 활용</button>
     </nav>
     <div class="tab-meta">뉴스 <b id="updNews">—</b> · 발주 <b id="updBid">—</b> · 음원·영화 <b id="updCulture">—</b> · 경매 <b id="updAuction">—</b><span id="updatedAt" hidden></span><span id="visitStat" hidden></span></div>
   </div>
@@ -501,6 +548,21 @@
         <div style="font-size:12px;color:var(--mute);padding:4px 8px">긴급 발주 공고 불러오는 중...</div>
       </div>
       <button type="button" class="ctl" data-go-tab="procurement" style="height:28px;font-size:12px;color:var(--primary-ink);border-color:var(--primary-soft)">발주 전체보기 →</button>
+    </div>
+
+    <!-- AI 퀵런처 (구조부 실무용) -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-hd" style="flex-wrap:wrap;gap:8px">
+        <h2><span class="bar"></span>AI 퀵런처 <span class="badge">구조부 실무 프롬프트 원클릭 복사</span></h2>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="font-size:11.5px;color:var(--mute)">버튼 클릭 시 프롬프트 자동 복사</span>
+          <button type="button" class="ctl" data-go-tab="ai" style="height:26px;font-size:12px;color:var(--primary-ink);border-color:var(--primary-soft)">전체 프롬프트·팁 →</button>
+        </div>
+      </div>
+      <div class="card-bd">
+        <div class="ai-tools-row" id="homeAiTools"></div>
+        <div class="ai-quick-grid" id="homeAiQuick"></div>
+      </div>
     </div>
 
     <div class="home-shell">
@@ -1134,6 +1196,43 @@
     </div>
   </section>
 
+  <!-- ================= 8. AI 활용 가이드 ================= -->
+  <section class="page" id="page-ai" hidden>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-hd">
+        <h2><span class="bar"></span>AI 툴 바로가기 <span class="badge">상황별 추천</span></h2>
+        <span class="mono" id="aiMeta" style="font-size:11.5px;color:var(--mute)">불러오는 중...</span>
+      </div>
+      <div class="card-bd">
+        <div class="ai-tools-row" id="aiPageTools"></div>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd" style="flex-wrap:wrap;gap:8px">
+            <h2><span class="bar"></span>구조부 실무 프롬프트 모음 <span class="badge">클릭 복사</span></h2>
+            <input type="search" id="aiSearch" class="auc-input" style="max-width:260px" placeholder="프롬프트 검색 (MIDAS, 엑셀, 메일...)" />
+          </div>
+          <div class="auc-filters" id="aiCatBar" style="gap:6px"></div>
+          <div class="card-bd">
+            <div class="ai-cards-grid" id="aiPromptGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card">
+          <div class="card-hd">
+            <h3><span class="bar"></span>구조부 실전 AI 활용 팁 5선 <span class="badge ok">Codex 추천</span></h3>
+          </div>
+          <div class="card-bd" id="aiTipsList" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- 전체 탭 공통 하단: 쿠팡 오늘의 특가 가로 배너 (728x90) -->
   <div class="card" style="margin-top:18px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px">
     <a href="https://link.coupang.com/a/iZfOwiSOsK" target="_blank" referrerpolicy="unsafe-url" style="display:block;max-width:100%"><img src="https://ads-partners.coupang.com/banners/1059827?trackingCode=AF1259934&subId=&traceId=V0-301-879dd1202e5c73b2-I1059827&w=728&h=90" alt="쿠팡 오늘의 특가 배너" style="max-width:100%;height:auto;display:block;border-radius:6px" /></a>
@@ -1241,7 +1340,7 @@
   var tvLoaded = false;
   var currentTvSym = 'NAVER:005930';
   function setTab(tab) {
-    var valid = ['home', 'news', 'market', 'procurement', 'travel', 'kbo', 'culture', 'auction'];
+    var valid = ['home', 'news', 'market', 'procurement', 'travel', 'kbo', 'culture', 'auction', 'ai'];
     if (valid.indexOf(tab) < 0) tab = 'home';
     var changed = tab !== activeTab;
     activeTab = tab;
@@ -2655,6 +2754,151 @@
       if ($('aucMeta')) $('aucMeta').textContent = '경매 데이터를 아직 수집하지 않았습니다.';
       if ($('aucTbody')) $('aucTbody').innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--mute);padding:32px">data/auction.json 파일이 생성되면 자동으로 표시됩니다.</td></tr>';
     });
+  })();
+
+  /* ───────── AI 퀵런처 & AI 활용 탭 (data/ai_prompts.json 연동) ───────── */
+  (function () {
+    var aiData = null;
+    var activeCat = '전체';
+    var toastTimer = null;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+    function showToast(msg) {
+      var el = document.getElementById('aiToastEl');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'aiToastEl';
+        el.className = 'ai-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+    }
+    function copyPrompt(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('📋 "' + label + '" 프롬프트가 복사되었습니다!');
+        }).catch(function () { fallbackCopy(text, label); });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 "' + label + '" 프롬프트가 복사되었습니다!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function renderTools(targetId, tools) {
+      var host = $(targetId);
+      if (!host) return;
+      host.innerHTML = tools.map(function (t) {
+        return '<a class="ai-tool-btn" href="' + esc(t.url) + '" target="_blank" rel="noopener">'
+          + '<div class="ai-tool-top"><span>' + esc(t.name) + ' ↗</span><span class="badge">' + esc(t.badge) + '</span></div>'
+          + '<div class="ai-tool-role">' + esc(t.role) + '</div>'
+          + '</a>';
+      }).join('');
+    }
+    function renderPromptGrid() {
+      if (!aiData) return;
+      var grid = $('aiPromptGrid');
+      if (!grid) return;
+      var q = ($('aiSearch') ? $('aiSearch').value : '').trim().toLowerCase();
+      var list = (aiData.prompts || []).filter(function (p) {
+        if (activeCat !== '전체' && p.category !== activeCat) return false;
+        if (q) {
+          var hay = (p.title + ' ' + p.desc + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--mute);padding:28px">조건에 맞는 프롬프트가 없습니다.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(function (p) {
+        return '<div class="ai-pcard">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+          +   '<span class="auc-badge">' + esc(p.category) + '</span>'
+          +   '<span class="mono" style="font-size:11px;color:var(--mute)">' + esc(p.recommendedTool) + ' · ' + esc(p.sourceAi) + '</span>'
+          + '</div>'
+          + '<div style="font-size:14px;font-weight:700;color:var(--ink)">' + esc(p.title) + '</div>'
+          + '<div style="font-size:12px;color:var(--sub)">' + esc(p.desc) + '</div>'
+          + '<div class="ai-pcode">' + esc(p.prompt) + '</div>'
+          + '<div style="display:flex;gap:6px;margin-top:auto">'
+          +   '<button type="button" class="ctl primary" data-copy-pid="' + esc(p.id) + '" style="flex:1;justify-content:center;height:30px;font-size:12px">📋 프롬프트 복사</button>'
+          +   '<a class="ctl" href="' + esc(p.toolUrl || 'https://chatgpt.com/') + '" target="_blank" rel="noopener" style="height:30px;font-size:12px">AI 열기 ↗</a>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+    function initAiUi(data) {
+      aiData = data;
+      renderTools('homeAiTools', data.tools || []);
+      renderTools('aiPageTools', data.tools || []);
+      if ($('aiMeta')) $('aiMeta').textContent = '프롬프트 ' + (data.prompts || []).length + '종 · 실전 팁 ' + (data.tips || []).length + '선';
+
+      var quickHost = $('homeAiQuick');
+      if (quickHost) {
+        var qList = (data.prompts || []).filter(function (p) { return p.quick; }).slice(0, 6);
+        quickHost.innerHTML = qList.map(function (p) {
+          return '<button type="button" class="ai-qbtn" data-copy-pid="' + esc(p.id) + '">'
+            + '<div class="ai-qbtn-t"><span>📋 ' + esc(p.title) + '</span><span class="badge" style="font-size:10px">' + esc(p.recommendedTool.split(',')[0]) + '</span></div>'
+            + '<div class="ai-qbtn-d">' + esc(p.desc) + '</div>'
+            + '</button>';
+        }).join('');
+      }
+
+      var catBar = $('aiCatBar');
+      if (catBar) {
+        var cats = ['전체'];
+        (data.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+        catBar.innerHTML = cats.map(function (c) {
+          return '<button type="button" class="auc-chip ' + (c === '전체' ? 'active' : '') + '" data-aicat="' + esc(c) + '">' + esc(c) + '</button>';
+        }).join('');
+      }
+
+      var tipsHost = $('aiTipsList');
+      if (tipsHost) {
+        tipsHost.innerHTML = (data.tips || []).map(function (t, i) {
+          return '<div style="padding:10px 12px;border-radius:8px;background:var(--subtle);border:1px solid var(--line)">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">'
+            +   '<b style="font-size:13px;color:var(--ink)">' + (i + 1) + '. ' + esc(t.title) + '</b>'
+            +   '<span class="badge" style="font-size:10px;flex:none">' + esc(t.tool) + '</span>'
+            + '</div>'
+            + '<div style="font-size:12px;color:var(--sub);line-height:1.5">' + esc(t.body) + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
+      renderPromptGrid();
+    }
+
+    document.addEventListener('click', function (e) {
+      var copyBtn = e.target.closest('[data-copy-pid]');
+      if (copyBtn && aiData) {
+        var pid = copyBtn.dataset.copyPid;
+        var found = (aiData.prompts || []).find(function (x) { return x.id === pid; });
+        if (found) copyPrompt(found.prompt, found.title);
+      }
+      var catBtn = e.target.closest('[data-aicat]');
+      if (catBtn) {
+        document.querySelectorAll('#aiCatBar [data-aicat]').forEach(function (b) { b.classList.remove('active'); });
+        catBtn.classList.add('active');
+        activeCat = catBtn.dataset.aicat;
+        renderPromptGrid();
+      }
+    });
+    if ($('aiSearch')) $('aiSearch').addEventListener('input', renderPromptGrid);
+
+    fetch('./data/ai_prompts.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(initAiUi).catch(function () {});
   })();
 
   /* 초기 해시 탭 적용 */
