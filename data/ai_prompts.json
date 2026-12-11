@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 16:04",
+  "updatedAt": "2026-12-11 16:28",
   "tools": [
     {
       "id": "chatgpt",
@@ -299,16 +299,22 @@
   ],
   "docs": [
     {
-      "title": "PPT 보고자료·설명회 작성 가이드 (MD)",
-      "desc": "착수·중간·최종보고 및 주민설명회 스토리라인·레이아웃 표준 가이드",
-      "path": "./docs/ppt_presentation_guide.md",
-      "filename": "ppt_presentation_guide.md"
+      "title": "1. 만능 업무 요청서 (.md)",
+      "desc": "AI에 올리면 '작업 이유·목적·담당·마감' 빈칸 양식을 띄워주는 기본 템플릿",
+      "path": "./docs/ai_work_brief_template.md",
+      "filename": "만능_업무요청서.md"
     },
     {
-      "title": "PPT 디자인·가독성 검수 체크리스트 (MD)",
-      "desc": "여백·폰트·컬러·도면/표 정합성 최종 검수표 + AI 검수 프롬프트",
+      "title": "2. PPT 보고·설명회 작성 도우미 (.md)",
+      "desc": "발표 유형·청중·핵심내용 빈칸만 채우면 스토리라인·슬라이드 초안·멘트 완성",
+      "path": "./docs/ppt_presentation_guide.md",
+      "filename": "PPT_보고자료_작성도우미.md"
+    },
+    {
+      "title": "3. PPT 디자인·가독성 검수 도우미 (.md)",
+      "desc": "PPT PDF나 슬라이드 캡처(이미지1 참조)를 올리면 100점 기준 디자인·오탈자 검수",
       "path": "./docs/ppt_design_review.md",
-      "filename": "ppt_design_review.md"
+      "filename": "PPT_디자인검수_도우미.md"
     }
   ]
 }
