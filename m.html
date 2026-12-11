@@ -59,6 +59,7 @@
   .m-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 
   .m-wrap { max-width: 560px; margin: 0 auto; padding: 12px 12px 24px; }
+  [hidden] { display: none !important; }
   .m-page[hidden] { display: none !important; }
   .m-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
   .m-card-hd { padding: 11px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
@@ -1006,6 +1007,7 @@
     $('mPollBtn').addEventListener('click', openMPoll);
     $('mPollClose').addEventListener('click', function () { $('mPollModal').hidden = true; });
     $('mPollClose2').addEventListener('click', function () { $('mPollModal').hidden = true; });
+    $('mPollModal').addEventListener('click', function (e) { if (e.target === $('mPollModal')) $('mPollModal').hidden = true; });
     $('mPollHide').addEventListener('click', function () {
       var td = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
       if (cfg) try { localStorage.setItem('briefing-poll-hide-' + (cfg.id || 'default'), td); } catch (e) {}
