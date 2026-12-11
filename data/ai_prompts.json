@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 16:28",
+  "updatedAt": "2026-12-11 16:46",
   "tools": [
     {
       "id": "chatgpt",
@@ -315,6 +315,12 @@
       "desc": "PPT PDF나 슬라이드 캡처(이미지1 참조)를 올리면 100점 기준 디자인·오탈자 검수",
       "path": "./docs/ppt_design_review.md",
       "filename": "PPT_디자인검수_도우미.md"
+    },
+    {
+      "title": "4. 엑셀 수식·VBA 매크로 도우미 (.md)",
+      "desc": "시트 캡처(이미지1 참조)와 계산 규칙만 채우면 바로 붙이는 수식·VBA 코드 완성",
+      "path": "./docs/excel_formula_macro_template.md",
+      "filename": "엑셀_수식_매크로_도우미.md"
     }
   ]
 }

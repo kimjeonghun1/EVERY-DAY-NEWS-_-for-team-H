@@ -133,6 +133,7 @@
     </div>
   </div>
   <div class="m-tools">
+    <button type="button" class="m-btn" data-mgo="ai" style="background:#7c3aed;border-color:#7c3aed;color:#fff">✨ AI</button>
     <button type="button" class="m-btn primary" id="mPollBtn" hidden>🗳️ 투표</button>
     <button type="button" class="m-btn" id="mThemeBtn"></button>
     <a class="m-btn" href="./index.html?view=pc">PC</a>
@@ -163,7 +164,7 @@
     <div class="m-grid2" id="mHomeMk"></div>
 
     <div class="m-card">
-      <div class="m-card-hd"><span>AI 퀵런처 (구조부 실무용)</span><span class="m-badge">클릭 복사</span></div>
+      <div class="m-card-hd"><span>AI 퀵런처 (구조부 실무용)</span><button type="button" class="m-btn" data-mgo="ai" style="height:24px;font-size:11px">전체·초급MD →</button></div>
       <div class="m-card-bd" style="display:flex;flex-direction:column;gap:8px">
         <div id="mAiTools" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
         <div id="mAiQuick" style="display:flex;flex-direction:column;gap:6px"></div>
@@ -421,6 +422,7 @@
       <button type="button" class="m-chip" data-mreg="cheongju" aria-pressed="false">청주</button>
       <button type="button" class="m-chip" data-mreg="gwangju" aria-pressed="false">광주</button>
       <button type="button" class="m-chip" data-mreg="changwon" aria-pressed="false">창원</button>
+      <button type="button" class="m-chip" data-mreg="daegu" aria-pressed="false">대구</button>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
@@ -487,6 +489,47 @@
     </div>
   </section>
 
+  <!-- 9. AI 활용 (초급자 .md + 중급자 21종) -->
+  <section class="m-page" id="mp-ai" hidden>
+    <div class="m-card">
+      <div class="m-card-hd"><span>📖 AI 활용 사용법</span><span class="m-badge">필독</span></div>
+      <div class="m-card-bd" style="display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.55">
+        <div style="padding:8px 10px;border-radius:8px;background:var(--ok-soft)">
+          <b style="color:var(--ok)">🟢 초급자용 (MD 몰라도 OK)</b><br/>
+          양식 <b>[다운로드]</b> 또는 <b>[📋 복사]</b> → AI 채팅창에 올리면 빈칸 양식을 띄워줍니다. 도면·사진은 <code>이미지1 참조</code>로 함께 첨부하세요!
+        </div>
+        <div style="padding:8px 10px;border-radius:8px;background:rgba(124,58,237,0.10)">
+          <b style="color:#7c3aed">🟣 중급자 이상용 (프롬프트 21종)</b><br/>
+          카테고리별 <b>[📋 복사]</b> 후 <code>[여기에 내용 입력]</code>만 바꿔 바로 전송하세요.
+        </div>
+      </div>
+    </div>
+
+    <div class="m-chips" id="mAiLevelTabs">
+      <button type="button" class="m-chip" data-mailevel="all" aria-pressed="true">전체</button>
+      <button type="button" class="m-chip" data-mailevel="beginner" aria-pressed="false">🟢 초급자 (.md 4종)</button>
+      <button type="button" class="m-chip" data-mailevel="advanced" aria-pressed="false">🟣 중급자 (21종)</button>
+    </div>
+
+    <div class="m-card" id="mAiBeginnerBox">
+      <div class="m-card-hd"><span>🟢 초급자용 — 빈칸 채우기 양식 (.md)</span><span class="m-badge ok">4종</span></div>
+      <div id="mAiDocsList"></div>
+    </div>
+
+    <div id="mAiAdvancedBox">
+      <div class="m-search">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="mAiSearch" placeholder="프롬프트 검색 (MIDAS, 엑셀, 메일, PPT...)" autocomplete="off" />
+      </div>
+      <div class="m-chips" id="mAiCatBar"></div>
+      <div class="m-card" id="mAiPromptList"></div>
+      <div class="m-card">
+        <div class="m-card-hd"><span>구조부 실전 AI 팁 5선</span><span class="m-badge ok">Codex 추천</span></div>
+        <div id="mAiTipsList"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 전체 탭 공통 하단: 쿠팡 오늘의 특가 배너 -->
   <div class="m-card" style="margin-top:10px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px">
     <a href="https://link.coupang.com/a/iZfOwiSOsK" target="_blank" referrerpolicy="unsafe-url" style="display:block;width:100%"><img src="https://ads-partners.coupang.com/banners/1059827?trackingCode=AF1259934&subId=&traceId=V0-301-879dd1202e5c73b2-I1059827&w=728&h=90" alt="쿠팡 오늘의 특가 배너" style="width:100%;height:auto;display:block;border-radius:6px" /></a>
@@ -546,7 +589,7 @@
 
   var curTab = 'home', tvReady = false, curSym = 'NAVER:005930';
   function setTab(t) {
-    var ok = ['home','news','market','procurement','travel','kbo','culture','auction'];
+    var ok = ['home','news','market','procurement','travel','kbo','culture','auction','ai'];
     if (ok.indexOf(t) < 0) t = 'home';
     var changed = t !== curTab;
     curTab = t;
@@ -1177,9 +1220,59 @@
     });
   })();
 
-  /* ───────── 모바일 AI 퀵런처 (data/ai_prompts.json 연동) ───────── */
+  /* ───────── 모바일 AI 퀵런처 & 전용 AI 화면 (data/ai_prompts.json 연동) ───────── */
   (function () {
     var mAiData = null;
+    var mAiCat = '전체';
+    function copyText(txt, btn, doneText) {
+      var done = function () {
+        if (!btn) return;
+        var orig = btn.innerHTML;
+        btn.innerHTML = '<span style="font-weight:700;font-size:11.5px;color:var(--ok)">' + (doneText || '✓ 복사 완료!') + '</span>';
+        setTimeout(function () { btn.innerHTML = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+    function renderMAiPrompts() {
+      if (!mAiData || !$('mAiPromptList')) return;
+      var q = ($('mAiSearch') ? $('mAiSearch').value : '').trim().toLowerCase();
+      var list = (mAiData.prompts || []).filter(function (p) {
+        if (mAiCat !== '전체' && p.category !== mAiCat) return false;
+        if (q) {
+          var hay = (p.title + ' ' + p.desc + ' ' + p.category + ' ' + p.recommendedTool + ' ' + p.prompt).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if (!list.length) {
+        $('mAiPromptList').innerHTML = '<div class="m-item" style="text-align:center;color:var(--mute);padding:24px">조건에 맞는 프롬프트가 없습니다.</div>';
+        return;
+      }
+      $('mAiPromptList').innerHTML = list.map(function (p) {
+        return '<div class="m-item">'
+          + '<div class="m-meta" style="justify-content:space-between">'
+          +   '<span class="m-badge">' + esc(p.category) + '</span>'
+          +   '<span class="mono">' + esc(p.recommendedTool.split(',')[0]) + ' · ' + esc(p.sourceAi) + '</span>'
+          + '</div>'
+          + '<div class="m-ititle">' + esc(p.title) + '</div>'
+          + '<div class="m-isum">' + esc(p.desc) + '</div>'
+          + '<div style="display:flex;gap:6px;margin-top:8px">'
+          +   '<button type="button" class="m-btn primary" data-mcopy="' + esc(p.id) + '" style="flex:1;justify-content:center;height:30px;font-size:12px">📋 프롬프트 복사</button>'
+          +   '<a class="m-btn" href="' + esc(p.toolUrl || 'https://chatgpt.com/') + '" target="_blank" rel="noopener" style="height:30px;font-size:12px">AI 열기 ↗</a>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
     fetch('./data/ai_prompts.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       mAiData = d;
@@ -1197,28 +1290,67 @@
             + '</button>';
         }).join('');
       }
+      if ($('mAiDocsList')) {
+        $('mAiDocsList').innerHTML = (d.docs || []).map(function (doc) {
+          return '<div class="m-item">'
+            + '<div class="m-ititle" style="font-size:13px">📑 ' + esc(doc.title) + '</div>'
+            + '<div class="m-isum">' + esc(doc.desc) + '</div>'
+            + '<div style="display:flex;gap:6px;margin-top:8px">'
+            +   '<a class="m-btn" href="' + esc(doc.path) + '" download="' + esc(doc.filename) + '" style="flex:1;justify-content:center;height:28px;font-size:11.5px">다운로드 ↓</a>'
+            +   '<button type="button" class="m-btn primary" data-mcopymd="' + esc(doc.path) + '" style="flex:1;justify-content:center;height:28px;font-size:11.5px">📋 MD 복사</button>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+      }
+      if ($('mAiCatBar')) {
+        var cats = ['전체'];
+        (d.prompts || []).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+        $('mAiCatBar').innerHTML = cats.map(function (c) {
+          return '<button type="button" class="m-chip" data-maicat="' + esc(c) + '" aria-pressed="' + (c === '전체' ? 'true' : 'false') + '">' + esc(c) + '</button>';
+        }).join('');
+      }
+      if ($('mAiTipsList')) {
+        $('mAiTipsList').innerHTML = (d.tips || []).map(function (t, i) {
+          return '<div class="m-item">'
+            + '<div class="m-meta"><span class="m-badge ok">' + (i + 1) + '</span><span>' + esc(t.tool) + '</span></div>'
+            + '<div class="m-ititle" style="font-size:13px">' + esc(t.title) + '</div>'
+            + '<div class="m-isum" style="-webkit-line-clamp:4">' + esc(t.body) + '</div>'
+            + '</div>';
+        }).join('');
+      }
+      renderMAiPrompts();
     }).catch(function () {});
 
+    if ($('mAiSearch')) $('mAiSearch').addEventListener('input', renderMAiPrompts);
     document.addEventListener('click', function (e) {
+      var lvlBtn = e.target.closest('[data-mailevel]');
+      if (lvlBtn) {
+        var lv = lvlBtn.dataset.mailevel;
+        document.querySelectorAll('#mAiLevelTabs [data-mailevel]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        lvlBtn.setAttribute('aria-pressed', 'true');
+        if ($('mAiBeginnerBox')) $('mAiBeginnerBox').hidden = (lv === 'advanced');
+        if ($('mAiAdvancedBox')) $('mAiAdvancedBox').hidden = (lv === 'beginner');
+        return;
+      }
+      var catBtn = e.target.closest('[data-maicat]');
+      if (catBtn) {
+        document.querySelectorAll('#mAiCatBar [data-maicat]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        catBtn.setAttribute('aria-pressed', 'true');
+        mAiCat = catBtn.dataset.maicat;
+        renderMAiPrompts();
+        return;
+      }
+      var mdBtn = e.target.closest('[data-mcopymd]');
+      if (mdBtn) {
+        fetch(mdBtn.dataset.mcopymd + '?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (txt) {
+          copyText(txt, mdBtn, '✓ MD 복사 완료!');
+        }).catch(function () {});
+        return;
+      }
       var btn = e.target.closest('[data-mcopy]');
       if (!btn || !mAiData) return;
       var p = (mAiData.prompts || []).find(function (x) { return x.id === btn.dataset.mcopy; });
-      if (!p) return;
-      var done = function () {
-        var orig = btn.innerHTML;
-        btn.innerHTML = '<span style="font-weight:700;font-size:12px;color:var(--ok)">✓ 복사 완료! AI에 붙여넣기 하세요</span>';
-        setTimeout(function () { btn.innerHTML = orig; }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(p.prompt).then(done).catch(done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = p.prompt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (err) {}
-        document.body.removeChild(ta);
-        done();
-      }
+      if (p) copyText(p.prompt, btn, '✓ 복사 완료! AI에 붙여넣으세요');
     });
   })();
 
