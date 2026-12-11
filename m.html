@@ -110,9 +110,9 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     background: var(--panel); border-top: 1px solid var(--line);
     padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: repeat(7, 1fr);
+    display: grid; grid-template-columns: repeat(8, 1fr);
   }
-  .m-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--mute); padding: 4px 0; }
+  .m-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9px; font-weight: 600; color: var(--mute); padding: 4px 0; }
   .m-tab[aria-selected="true"] { color: var(--primary-ink); }
 </style>
 </head>
@@ -385,6 +385,53 @@
     </div>
   </section>
 
+  <!-- 8. 아파트 경매 -->
+  <section class="m-page" id="mp-auction" hidden>
+    <div class="m-card" style="margin-bottom:8px">
+      <div class="m-card-hd">
+        <span>아파트 법원경매</span>
+        <a class="m-btn" href="https://www.courtauction.go.kr/pgj/index.on" target="_blank" rel="noopener" style="height:24px;font-size:11px">법원경매 ↗</a>
+      </div>
+      <div class="m-card-bd" style="padding:8px 12px;font-size:11px;color:var(--mute);font-family:var(--mono)" id="mAucMeta">경매 데이터 불러오는 중...</div>
+    </div>
+
+    <div class="m-search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="mAucQ" placeholder="단지명, 구/동, 사건번호 검색..." autocomplete="off" />
+    </div>
+
+    <div class="m-chips" id="mAucRegions">
+      <button type="button" class="m-chip" data-mreg="all" aria-pressed="true">전체</button>
+      <button type="button" class="m-chip" data-mreg="seoul" aria-pressed="false">서울</button>
+      <button type="button" class="m-chip" data-mreg="gyeonggi" aria-pressed="false">경기</button>
+      <button type="button" class="m-chip" data-mreg="cheongju" aria-pressed="false">청주</button>
+      <button type="button" class="m-chip" data-mreg="gwangju" aria-pressed="false">광주</button>
+      <button type="button" class="m-chip" data-mreg="changwon" aria-pressed="false">창원</button>
+    </div>
+
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+      <select id="mAucMaxPrice" class="m-inp" style="flex:1;min-width:105px;height:32px;font-size:12px">
+        <option value="">최저가 전체</option>
+        <option value="200000000">2억 이하</option>
+        <option value="300000000">3억 이하</option>
+        <option value="500000000">5억 이하</option>
+        <option value="800000000">8억 이하</option>
+        <option value="1200000000">12억 이하</option>
+      </select>
+      <select id="mAucSort" class="m-inp" style="flex:1;min-width:110px;height:32px;font-size:12px">
+        <option value="date">매각기일순</option>
+        <option value="rate">최저가율 낮은순</option>
+        <option value="priceAsc">최저가 낮은순</option>
+        <option value="failDesc">유찰 많은순</option>
+      </select>
+      <button type="button" class="m-btn" id="mAucFavOnly" aria-pressed="false" style="height:32px;font-size:12px">★ 즐겨찾기</button>
+    </div>
+
+    <div class="m-card" id="mAucList">
+      <div class="m-item" style="text-align:center;color:var(--mute);padding:28px">경매 데이터 불러오는 중...</div>
+    </div>
+  </section>
+
   <!-- 전체 탭 공통 하단: 쿠팡 오늘의 특가 배너 -->
   <div class="m-card" style="margin-top:10px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px">
     <a href="https://link.coupang.com/a/iZfOwiSOsK" target="_blank" referrerpolicy="unsafe-url" style="display:block;width:100%"><img src="https://ads-partners.coupang.com/banners/1059827?trackingCode=AF1259934&subId=&traceId=V0-301-879dd1202e5c73b2-I1059827&w=728&h=90" alt="쿠팡 오늘의 특가 배너" style="width:100%;height:auto;display:block;border-radius:6px" /></a>
@@ -415,6 +462,7 @@
   <button class="m-tab" data-mtab="travel" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>교통</span></button>
   <button class="m-tab" data-mtab="kbo" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 6.5c2 2.5 2 8.5 0 11"/><path d="M16.5 6.5c-2 2.5-2 8.5 0 11"/></svg><span>야구</span></button>
   <button class="m-tab" data-mtab="culture" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>문화</span></button>
+  <button class="m-tab" data-mtab="auction" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg><span>경매</span></button>
 </nav>
 
 <script>
@@ -443,7 +491,7 @@
 
   var curTab = 'home', tvReady = false, curSym = 'NAVER:005930';
   function setTab(t) {
-    var ok = ['home','news','market','procurement','travel','kbo','culture'];
+    var ok = ['home','news','market','procurement','travel','kbo','culture','auction'];
     if (ok.indexOf(t) < 0) t = 'home';
     var changed = t !== curTab;
     curTab = t;
@@ -872,6 +920,124 @@
       var hd = null; try { hd = localStorage.getItem('briefing-poll-hide-' + (c.id || 'default')); } catch (e) {}
       if (hd !== td) openMPoll();
     }).catch(function () {});
+  })();
+
+  /* ───────── 모바일 아파트 경매 (auction.json 연동) ───────── */
+  (function () {
+    var FAV_KEY = 'team-h-auction-favs';
+    var items = [];
+    var reg = 'all';
+    var onlyFav = false;
+    var favs = new Set();
+    try { JSON.parse(localStorage.getItem(FAV_KEY) || '[]').forEach(function (x) { favs.add(x); }); } catch (e) {}
+    function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs))); } catch (e) {} }
+    function fmtKRW(won) {
+      if (!won) return '-';
+      var eok = Math.floor(won / 100000000);
+      var man = Math.round((won % 100000000) / 10000);
+      if (eok > 0 && man > 0) return eok + '억 ' + man.toLocaleString() + '만';
+      if (eok > 0) return eok + '억';
+      return man.toLocaleString() + '만';
+    }
+    function renderMAuc() {
+      var list = $('mAucList');
+      if (!list) return;
+      var q = ($('mAucQ') ? $('mAucQ').value : '').trim().toLowerCase();
+      var maxP = Number($('mAucMaxPrice') ? $('mAucMaxPrice').value : 0);
+      var sortBy = $('mAucSort') ? $('mAucSort').value : 'date';
+      var rows = items.filter(function (it) {
+        if (reg !== 'all' && it.regionKey !== reg) return false;
+        if (onlyFav && !favs.has(it.id)) return false;
+        if (maxP > 0 && it.minPrice > maxP) return false;
+        if (q) {
+          var hay = (it.address + ' ' + it.aptName + ' ' + it.caseNo + ' ' + it.sigungu + ' ' + it.dong + ' ' + it.court).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      rows.sort(function (a, b) {
+        if (sortBy === 'rate') return (a.minPriceRate - b.minPriceRate) || (a.minPrice - b.minPrice);
+        if (sortBy === 'priceAsc') return a.minPrice - b.minPrice;
+        if (sortBy === 'failDesc') return (b.failCount - a.failCount) || (a.minPriceRate - b.minPriceRate);
+        return (a.saleDate || '9999').localeCompare(b.saleDate || '9999') || (a.minPriceRate - b.minPriceRate);
+      });
+      if (!rows.length) {
+        list.innerHTML = '<div class="m-item" style="text-align:center;color:var(--mute);padding:28px">조건에 맞는 경매 물건이 없습니다.</div>';
+        return;
+      }
+      list.innerHTML = rows.slice(0, 150).map(function (it) {
+        var isFav = favs.has(it.id);
+        var failBadge = it.failCount === 0
+          ? '<span class="m-badge ok">신건</span>'
+          : '<span class="m-badge ' + (it.failCount >= 2 ? 'up' : 'warn') + '">유찰 ' + it.failCount + '회</span>';
+        var areaTxt = it.areaM2 ? (it.areaM2 + '㎡ (' + it.areaPyeong + '평)') : '-';
+        var remark = it.remarks ? '<div style="margin-top:6px"><span class="m-badge warn">' + esc(it.remarks.slice(0, 48)) + '</span></div>' : '';
+        return '<div class="m-item">'
+          + '<div class="m-meta" style="justify-content:space-between">'
+          +   '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">'
+          +     '<span class="m-badge">' + esc(it.regionLabel + ' ' + it.sigungu) + '</span>'
+          +     failBadge
+          +     '<span class="mono">' + esc(it.caseNo) + '</span>'
+          +   '</div>'
+          +   '<button type="button" data-mfav="' + esc(it.id) + '" style="font-size:16px;padding:0 4px;color:' + (isFav ? 'var(--warn)' : 'var(--line-2)') + '" aria-label="즐겨찾기">★</button>'
+          + '</div>'
+          + '<div class="m-ititle">' + esc(it.aptName || it.address) + '</div>'
+          + (it.aptName ? '<div class="m-isum">' + esc(it.address) + '</div>' : '')
+          + '<div class="m-kv">'
+          +   '<div><span>감정가</span><b>' + fmtKRW(it.appraisedPrice) + '</b></div>'
+          +   '<div><span>최저가 (' + it.minPriceRate + '%)</span><b style="color:var(--down)">' + fmtKRW(it.minPrice) + '</b></div>'
+          +   '<div><span>전용면적</span><b>' + esc(areaTxt) + '</b></div>'
+          +   '<div><span>매각기일</span><b>' + esc(it.saleDate) + '</b></div>'
+          + '</div>'
+          + remark
+          + '</div>';
+      }).join('');
+    }
+    if ($('mAucRegions')) {
+      $('mAucRegions').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mreg]');
+        if (!b) return;
+        document.querySelectorAll('#mAucRegions [data-mreg]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        reg = b.dataset.mreg;
+        renderMAuc();
+      });
+    }
+    if ($('mAucQ')) $('mAucQ').addEventListener('input', renderMAuc);
+    if ($('mAucMaxPrice')) $('mAucMaxPrice').addEventListener('change', renderMAuc);
+    if ($('mAucSort')) $('mAucSort').addEventListener('change', renderMAuc);
+    if ($('mAucFavOnly')) {
+      $('mAucFavOnly').addEventListener('click', function () {
+        onlyFav = !onlyFav;
+        $('mAucFavOnly').setAttribute('aria-pressed', String(onlyFav));
+        $('mAucFavOnly').classList.toggle('primary', onlyFav);
+        renderMAuc();
+      });
+    }
+    if ($('mAucList')) {
+      $('mAucList').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mfav]');
+        if (!b) return;
+        var id = b.dataset.mfav;
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        saveFavs();
+        renderMAuc();
+      });
+    }
+    fetch('./data/auction.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      items = d.items || [];
+      if ($('mAucMeta')) $('mAucMeta').textContent = (d.updatedAt || '-') + ' · 총 ' + items.length.toLocaleString() + '건 (09/13/17시 갱신)';
+      var counts = { all: items.length };
+      (d.regions || []).forEach(function (r) { counts[r.key] = r.count; });
+      document.querySelectorAll('#mAucRegions [data-mreg]').forEach(function (b) {
+        var k = b.dataset.mreg;
+        var base = b.textContent.replace(/\s*\d+$/, '').trim();
+        b.textContent = base + ' ' + (counts[k] || 0);
+      });
+      renderMAuc();
+    }).catch(function () {
+      if ($('mAucMeta')) $('mAucMeta').textContent = '경매 데이터를 불러오지 못했습니다.';
+    });
   })();
 
   var h = location.hash.replace(/^#/, '').split('/')[0];
