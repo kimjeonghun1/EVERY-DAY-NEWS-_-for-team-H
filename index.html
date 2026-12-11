@@ -1225,6 +1225,13 @@
       <aside class="stack">
         <div class="card">
           <div class="card-hd">
+            <h3><span class="bar"></span>발표자료(PPT) 가이드 · 디자인 검수 <span class="badge">MD</span></h3>
+          </div>
+          <div class="card-bd" id="aiDocsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
             <h3><span class="bar"></span>구조부 실전 AI 활용 팁 5선 <span class="badge ok">Codex 추천</span></h3>
           </div>
           <div class="card-bd" id="aiTipsList" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -2865,6 +2872,21 @@
         }).join('');
       }
 
+      var docsHost = $('aiDocsList');
+      if (docsHost) {
+        docsHost.innerHTML = (data.docs || []).map(function (doc) {
+          return '<div style="padding:10px 12px;border-radius:8px;background:var(--subtle);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px">'
+            + '<b style="font-size:13px;color:var(--ink)">📑 ' + esc(doc.title) + '</b>'
+            + '<div style="font-size:11.5px;color:var(--sub);line-height:1.45">' + esc(doc.desc) + '</div>'
+            + '<div style="display:flex;gap:6px;margin-top:2px">'
+            +   '<a class="ctl" href="' + esc(doc.path) + '" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">원문 보기 ↗</a>'
+            +   '<a class="ctl" href="' + esc(doc.path) + '" download="' + esc(doc.filename) + '" style="height:26px;font-size:11.5px">다운로드 ↓</a>'
+            +   '<button type="button" class="ctl primary" data-copy-md="' + esc(doc.path) + '" data-copy-md-title="' + esc(doc.title) + '" style="height:26px;font-size:11.5px">📋 MD 복사</button>'
+            + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
       var tipsHost = $('aiTipsList');
       if (tipsHost) {
         tipsHost.innerHTML = (data.tips || []).map(function (t, i) {
@@ -2882,6 +2904,15 @@
     }
 
     document.addEventListener('click', function (e) {
+      var mdBtn = e.target.closest('[data-copy-md]');
+      if (mdBtn) {
+        var mdPath = mdBtn.dataset.copyMd;
+        var mdTitle = mdBtn.dataset.copyMdTitle || 'MD 문서';
+        fetch(mdPath + '?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (txt) {
+          copyPrompt(txt, mdTitle);
+        }).catch(function () { showToast('문서를 불러오지 못했습니다.'); });
+        return;
+      }
       var copyBtn = e.target.closest('[data-copy-pid]');
       if (copyBtn && aiData) {
         var pid = copyBtn.dataset.copyPid;
