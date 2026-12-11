@@ -1016,13 +1016,7 @@
       "title": "토목공학 자료 번역·검수 스킬팩 (개별 선택)",
       "desc": "토목·구조 설계서·도면·표·내역서의 한↔영, 한↔베 번역, 스캔도면 판독, 좌우대조본 제작, 완역·수치·조판·최종판정 검수 (+ 제미나이 Gem 전용 포함)",
       "howTo": "사용 중인 AI(Claude / Gemini / GPT)를 선택하고 필요한 번역·검수 단계 스킬만 하나씩 [📋 복사] 또는 [↓ 다운] 받아 사용하세요.",
-      "guides": [
-        {
-          "title": "📖 토목번역 전체 스킬 목록 (00)",
-          "path": "./docs/skills/translate/common/skill_list.md",
-          "filename": "00_토목번역_스킬목록.md"
-        }
-      ],
+      "guides": [],
       "platforms": {
         "claude": [
           {
