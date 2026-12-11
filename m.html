@@ -112,8 +112,14 @@
     padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
     display: grid; grid-template-columns: repeat(8, 1fr);
   }
-  .m-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9px; font-weight: 600; color: var(--mute); padding: 4px 0; }
-  .m-tab[aria-selected="true"] { color: var(--primary-ink); }
+  .m-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9px; font-weight: 600; color: var(--mute); padding: 4px 0; border-top: 2px solid transparent; }
+  .m-tab[aria-selected="true"] { color: var(--primary-ink); border-top-color: var(--primary); }
+  .m-tab[data-mgrp="work"] { color: #2563eb; }
+  .m-tab[data-mgrp="work"][aria-selected="true"] { color: #1d4ed8; border-top-color: #1d4ed8; }
+  .m-tab[data-mgrp="etc"] { color: #0f766e; }
+  .m-tab[data-mgrp="etc"][aria-selected="true"] { color: #0f766e; border-top-color: #0f766e; }
+  [data-theme="dark"] .m-tab[data-mgrp="work"] { color: #93c5fd; }
+  [data-theme="dark"] .m-tab[data-mgrp="etc"] { color: #5eead4; }
 </style>
 </head>
 <body>
@@ -497,13 +503,13 @@
 
 <nav class="m-nav" id="mNav" role="tablist" aria-label="모바일 하단 메뉴">
   <button class="m-tab" data-mtab="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>홈</span></button>
-  <button class="m-tab" data-mtab="news" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>뉴스</span></button>
-  <button class="m-tab" data-mtab="market" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg><span>금융</span></button>
-  <button class="m-tab" data-mtab="procurement" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span>발주</span></button>
-  <button class="m-tab" data-mtab="travel" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>교통</span></button>
-  <button class="m-tab" data-mtab="kbo" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 6.5c2 2.5 2 8.5 0 11"/><path d="M16.5 6.5c-2 2.5-2 8.5 0 11"/></svg><span>야구</span></button>
-  <button class="m-tab" data-mtab="culture" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>문화</span></button>
-  <button class="m-tab" data-mtab="auction" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg><span>경매</span></button>
+  <button class="m-tab" data-mtab="news" data-mgrp="work" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>뉴스</span></button>
+  <button class="m-tab" data-mtab="procurement" data-mgrp="work" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span>발주</span></button>
+  <button class="m-tab" data-mtab="market" data-mgrp="etc" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg><span>금융</span></button>
+  <button class="m-tab" data-mtab="auction" data-mgrp="etc" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg><span>경매</span></button>
+  <button class="m-tab" data-mtab="travel" data-mgrp="etc" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>교통</span></button>
+  <button class="m-tab" data-mtab="kbo" data-mgrp="etc" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 6.5c2 2.5 2 8.5 0 11"/><path d="M16.5 6.5c-2 2.5-2 8.5 0 11"/></svg><span>야구</span></button>
+  <button class="m-tab" data-mtab="culture" data-mgrp="etc" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>문화</span></button>
 </nav>
 
 <script>
