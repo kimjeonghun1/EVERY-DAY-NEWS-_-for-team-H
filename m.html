@@ -417,22 +417,55 @@
       <button type="button" class="m-chip" data-mreg="changwon" aria-pressed="false">창원</button>
     </div>
 
-    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
-      <select id="mAucMaxPrice" class="m-inp" style="flex:1;min-width:105px;height:32px;font-size:12px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+      <select id="mAucPriceRange" class="m-inp" style="height:32px;font-size:12px">
         <option value="">최저가 전체</option>
-        <option value="200000000">2억 이하</option>
-        <option value="300000000">3억 이하</option>
-        <option value="500000000">5억 이하</option>
-        <option value="800000000">8억 이하</option>
-        <option value="1200000000">12억 이하</option>
+        <optgroup label="1억 단위 구간별">
+          <option value="0-200000000">2억 이하</option>
+          <option value="200000000-300000000">2억 ~ 3억</option>
+          <option value="300000000-400000000">3억 ~ 4억</option>
+          <option value="400000000-500000000">4억 ~ 5억</option>
+          <option value="500000000-600000000">5억 ~ 6억</option>
+          <option value="600000000-700000000">6억 ~ 7억</option>
+          <option value="700000000-800000000">7억 ~ 8억</option>
+          <option value="800000000-900000000">8억 ~ 9억</option>
+          <option value="900000000-1000000000">9억 ~ 10억</option>
+          <option value="1000000000-">10억 초과</option>
+        </optgroup>
+        <optgroup label="상한선 기준 (이하)">
+          <option value="0-300000000">3억 이하</option>
+          <option value="0-400000000">4억 이하</option>
+          <option value="0-500000000">5억 이하</option>
+          <option value="0-600000000">6억 이하</option>
+          <option value="0-700000000">7억 이하</option>
+          <option value="0-800000000">8억 이하</option>
+          <option value="0-900000000">9억 이하</option>
+          <option value="0-1000000000">10억 이하</option>
+        </optgroup>
       </select>
-      <select id="mAucSort" class="m-inp" style="flex:1;min-width:110px;height:32px;font-size:12px">
+      <select id="mAucAreaRange" class="m-inp" style="height:32px;font-size:12px">
+        <option value="">전용 평수 전체</option>
+        <option value="0-15">15평 미만</option>
+        <option value="15-20">15 ~ 20평</option>
+        <option value="20-25">20 ~ 25평</option>
+        <option value="25-30">25 ~ 30평 (국평)</option>
+        <option value="30-35">30 ~ 35평</option>
+        <option value="35-40">35 ~ 40평</option>
+        <option value="40-50">40 ~ 50평</option>
+        <option value="50-">50평 이상</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;align-items:center">
+      <select id="mAucSort" class="m-inp" style="flex:1;height:32px;font-size:12px">
         <option value="date">매각기일순</option>
         <option value="rate">최저가율 낮은순</option>
         <option value="priceAsc">최저가 낮은순</option>
+        <option value="priceDesc">최저가 높은순</option>
+        <option value="areaDesc">평수 큰순</option>
         <option value="failDesc">유찰 많은순</option>
       </select>
       <button type="button" class="m-btn" id="mAucFavOnly" aria-pressed="false" style="height:32px;font-size:12px">★ 즐겨찾기</button>
+      <span class="mono" id="mAucFilteredCnt" style="font-size:11.5px;font-weight:700;color:var(--primary-ink);white-space:nowrap"></span>
     </div>
 
     <div class="m-card" id="mAucList">
@@ -951,21 +984,44 @@
       var list = $('mAucList');
       if (!list) return;
       var q = ($('mAucQ') ? $('mAucQ').value : '').trim().toLowerCase();
-      var maxP = Number($('mAucMaxPrice') ? $('mAucMaxPrice').value : 0);
+      var priceRange = $('mAucPriceRange') ? $('mAucPriceRange').value : '';
+      var areaRange = $('mAucAreaRange') ? $('mAucAreaRange').value : '';
       var sortBy = $('mAucSort') ? $('mAucSort').value : 'date';
+      var pMin = 0, pMax = Infinity;
+      if (priceRange) {
+        var pp = priceRange.split('-');
+        pMin = pp[0] ? Number(pp[0]) : 0;
+        pMax = pp[1] ? Number(pp[1]) : Infinity;
+      }
+      var aMin = 0, aMax = Infinity;
+      if (areaRange) {
+        var ap = areaRange.split('-');
+        aMin = ap[0] ? Number(ap[0]) : 0;
+        aMax = ap[1] ? Number(ap[1]) : Infinity;
+      }
       var rows = items.filter(function (it) {
         if (reg !== 'all' && it.regionKey !== reg) return false;
         if (onlyFav && !favs.has(it.id)) return false;
-        if (maxP > 0 && it.minPrice > maxP) return false;
+        if (priceRange) {
+          if (pMin > 0 && it.minPrice <= pMin) return false;
+          if (pMax < Infinity && it.minPrice > pMax) return false;
+        }
+        if (areaRange) {
+          var py = Number(it.areaPyeong || 0);
+          if (!py || py < aMin || py >= aMax) return false;
+        }
         if (q) {
           var hay = (it.address + ' ' + it.aptName + ' ' + it.caseNo + ' ' + it.sigungu + ' ' + it.dong + ' ' + it.court).toLowerCase();
           if (hay.indexOf(q) < 0) return false;
         }
         return true;
       });
+      if ($('mAucFilteredCnt')) $('mAucFilteredCnt').textContent = rows.length.toLocaleString() + '건';
       rows.sort(function (a, b) {
         if (sortBy === 'rate') return (a.minPriceRate - b.minPriceRate) || (a.minPrice - b.minPrice);
         if (sortBy === 'priceAsc') return a.minPrice - b.minPrice;
+        if (sortBy === 'priceDesc') return b.minPrice - a.minPrice;
+        if (sortBy === 'areaDesc') return (Number(b.areaPyeong || 0) - Number(a.areaPyeong || 0)) || (a.minPrice - b.minPrice);
         if (sortBy === 'failDesc') return (b.failCount - a.failCount) || (a.minPriceRate - b.minPriceRate);
         return (a.saleDate || '9999').localeCompare(b.saleDate || '9999') || (a.minPriceRate - b.minPriceRate);
       });
@@ -1012,7 +1068,8 @@
       });
     }
     if ($('mAucQ')) $('mAucQ').addEventListener('input', renderMAuc);
-    if ($('mAucMaxPrice')) $('mAucMaxPrice').addEventListener('change', renderMAuc);
+    if ($('mAucPriceRange')) $('mAucPriceRange').addEventListener('change', renderMAuc);
+    if ($('mAucAreaRange')) $('mAucAreaRange').addEventListener('change', renderMAuc);
     if ($('mAucSort')) $('mAucSort').addEventListener('change', renderMAuc);
     if ($('mAucFavOnly')) {
       $('mAucFavOnly').addEventListener('click', function () {

@@ -1146,13 +1146,41 @@
 
       <div class="auc-filters">
         <input type="search" id="aucSearch" class="auc-input" placeholder="단지명, 구/동, 사건번호 검색..." />
-        <select id="aucMaxPrice" class="auc-select">
+        <select id="aucPriceRange" class="auc-select" aria-label="최저가 금액대">
           <option value="">최저가 전체</option>
-          <option value="200000000">2억 이하</option>
-          <option value="300000000">3억 이하</option>
-          <option value="500000000">5억 이하</option>
-          <option value="800000000">8억 이하</option>
-          <option value="1200000000">12억 이하</option>
+          <optgroup label="1억 단위 구간별">
+            <option value="0-200000000">2억 이하</option>
+            <option value="200000000-300000000">2억 ~ 3억</option>
+            <option value="300000000-400000000">3억 ~ 4억</option>
+            <option value="400000000-500000000">4억 ~ 5억</option>
+            <option value="500000000-600000000">5억 ~ 6억</option>
+            <option value="600000000-700000000">6억 ~ 7억</option>
+            <option value="700000000-800000000">7억 ~ 8억</option>
+            <option value="800000000-900000000">8억 ~ 9억</option>
+            <option value="900000000-1000000000">9억 ~ 10억</option>
+            <option value="1000000000-">10억 초과</option>
+          </optgroup>
+          <optgroup label="상한선 기준 (이하)">
+            <option value="0-300000000">3억 이하 전체</option>
+            <option value="0-400000000">4억 이하 전체</option>
+            <option value="0-500000000">5억 이하 전체</option>
+            <option value="0-600000000">6억 이하 전체</option>
+            <option value="0-700000000">7억 이하 전체</option>
+            <option value="0-800000000">8억 이하 전체</option>
+            <option value="0-900000000">9억 이하 전체</option>
+            <option value="0-1000000000">10억 이하 전체</option>
+          </optgroup>
+        </select>
+        <select id="aucAreaRange" class="auc-select" aria-label="전용 평수">
+          <option value="">전용 평수 전체</option>
+          <option value="0-15">15평 미만 (~50㎡)</option>
+          <option value="15-20">15 ~ 20평 (50~66㎡)</option>
+          <option value="20-25">20 ~ 25평 (66~83㎡)</option>
+          <option value="25-30">25 ~ 30평 (국평 84㎡)</option>
+          <option value="30-35">30 ~ 35평 (99~116㎡)</option>
+          <option value="35-40">35 ~ 40평 (116~132㎡)</option>
+          <option value="40-50">40 ~ 50평 (132~165㎡)</option>
+          <option value="50-">50평 이상 (165㎡~)</option>
         </select>
         <select id="aucMinFail" class="auc-select">
           <option value="">유찰 전체</option>
@@ -1166,8 +1194,10 @@
           <option value="rate">최저가율 낮은순</option>
           <option value="priceAsc">최저가 낮은순</option>
           <option value="priceDesc">최저가 높은순</option>
+          <option value="areaDesc">평수 큰순</option>
           <option value="failDesc">유찰 많은순</option>
         </select>
+        <span class="mono" id="aucFilteredCnt" style="font-size:12px;color:var(--primary-ink);font-weight:700"></span>
         <label class="auc-fav-toggle">
           <input type="checkbox" id="aucOnlyFav" /> ★ 즐겨찾기만
         </label>
@@ -2665,15 +2695,36 @@
       var tbody = $('aucTbody');
       if (!tbody) return;
       var q = ($('aucSearch') ? $('aucSearch').value : '').trim().toLowerCase();
-      var maxPrice = Number($('aucMaxPrice') ? $('aucMaxPrice').value : 0);
+      var priceRange = $('aucPriceRange') ? $('aucPriceRange').value : '';
+      var areaRange = $('aucAreaRange') ? $('aucAreaRange').value : '';
       var minFailRaw = $('aucMinFail') ? $('aucMinFail').value : '';
       var sortBy = $('aucSort') ? $('aucSort').value : 'date';
       var onlyFav = !!($('aucOnlyFav') && $('aucOnlyFav').checked);
 
+      var pMin = 0, pMax = Infinity;
+      if (priceRange) {
+        var pp = priceRange.split('-');
+        pMin = pp[0] ? Number(pp[0]) : 0;
+        pMax = pp[1] ? Number(pp[1]) : Infinity;
+      }
+      var aMin = 0, aMax = Infinity;
+      if (areaRange) {
+        var ap = areaRange.split('-');
+        aMin = ap[0] ? Number(ap[0]) : 0;
+        aMax = ap[1] ? Number(ap[1]) : Infinity;
+      }
+
       var rows = allItems.filter(function (it) {
         if (activeRegion !== 'all' && it.regionKey !== activeRegion) return false;
         if (onlyFav && !favs.has(it.id)) return false;
-        if (maxPrice > 0 && it.minPrice > maxPrice) return false;
+        if (priceRange) {
+          if (pMin > 0 && it.minPrice <= pMin) return false;
+          if (pMax < Infinity && it.minPrice > pMax) return false;
+        }
+        if (areaRange) {
+          var py = Number(it.areaPyeong || 0);
+          if (!py || py < aMin || py >= aMax) return false;
+        }
         if (minFailRaw === '0' && it.failCount !== 0) return false;
         if (minFailRaw && minFailRaw !== '0' && it.failCount < Number(minFailRaw)) return false;
         if (q) {
@@ -2683,10 +2734,13 @@
         return true;
       });
 
+      if ($('aucFilteredCnt')) $('aucFilteredCnt').textContent = rows.length.toLocaleString() + '건';
+
       rows.sort(function (a, b) {
         if (sortBy === 'rate') return (a.minPriceRate - b.minPriceRate) || (a.minPrice - b.minPrice);
         if (sortBy === 'priceAsc') return a.minPrice - b.minPrice;
         if (sortBy === 'priceDesc') return b.minPrice - a.minPrice;
+        if (sortBy === 'areaDesc') return (Number(b.areaPyeong || 0) - Number(a.areaPyeong || 0)) || (a.minPrice - b.minPrice);
         if (sortBy === 'failDesc') return (b.failCount - a.failCount) || (a.minPriceRate - b.minPriceRate);
         return (a.saleDate || '9999').localeCompare(b.saleDate || '9999') || (a.minPriceRate - b.minPriceRate);
       });
@@ -2726,7 +2780,7 @@
         renderAuction();
       });
     }
-    ['aucSearch', 'aucMaxPrice', 'aucMinFail', 'aucSort', 'aucOnlyFav'].forEach(function (id) {
+    ['aucSearch', 'aucPriceRange', 'aucAreaRange', 'aucMinFail', 'aucSort', 'aucOnlyFav'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener(id === 'aucSearch' ? 'input' : 'change', renderAuction);
     });
