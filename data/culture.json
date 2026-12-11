@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T17:02:23+09:00",
+  "updatedAt": "2026-12-11T09:02:23+09:00",
   "musicSource": "Bugs 실시간 차트 TOP 50",
-  "musicUpdated": "2026.12.10 17:00 실시간 시간대 선택",
+  "musicUpdated": "2026.12.11 09:00 실시간 시간대 선택",
   "music": [
     {
       "rank": 1,
@@ -35,16 +35,6 @@
     },
     {
       "rank": 4,
-      "title": "외사랑 (feat. 최유리)",
-      "artist": "진영 (GOT7)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41473/4147344.jpg?version=20261027060013",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%A7%84%EC%98%81%20%28GOT7%29%20%EC%99%B8%EC%82%AC%EB%9E%91%20%28feat.%20%EC%B5%9C%EC%9C%A0%EB%A6%AC%29",
-      "genre": ""
-    },
-    {
-      "rank": 5,
       "title": "NEON",
       "artist": "A2O",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41564/4156473.jpg?version=20261029065344",
@@ -54,7 +44,7 @@
       "genre": ""
     },
     {
-      "rank": 6,
+      "rank": 5,
       "title": "With",
       "artist": "RESCENE (리센느)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41575/4157521.jpg?version=20261104002353",
@@ -64,13 +54,23 @@
       "genre": ""
     },
     {
-      "rank": 7,
+      "rank": 6,
       "title": "Love is Blind (Feat. Jung Kook of BTS)",
       "artist": "코드 쿤스트",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41592/4159249.jpg?version=20261210004621",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
       "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%BD%94%EB%93%9C%20%EC%BF%A4%EC%8A%A4%ED%8A%B8%20Love%20is%20Blind%20%28Feat.%20Jung%20Kook%20of%20BTS%29",
+      "genre": ""
+    },
+    {
+      "rank": 7,
+      "title": "외사랑 (feat. 최유리)",
+      "artist": "진영 (GOT7)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41473/4147344.jpg?version=20261027060013",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%A7%84%EC%98%81%20%28GOT7%29%20%EC%99%B8%EC%82%AC%EB%9E%91%20%28feat.%20%EC%B5%9C%EC%9C%A0%EB%A6%AC%29",
       "genre": ""
     },
     {
@@ -85,36 +85,16 @@
     },
     {
       "rank": 9,
-      "title": "BAD",
-      "artist": "ATEEZ(에이티즈)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/403583/40358328.jpg?version=20260725005917",
+      "title": "LOVE ATTACK",
+      "artist": "RESCENE (리센느)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41063/4106349.jpg?version=20261027052811",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=ATEEZ%28%EC%97%90%EC%9D%B4%ED%8B%B0%EC%A6%88%29%20BAD",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=RESCENE%20%28%EB%A6%AC%EC%84%BC%EB%8A%90%29%20LOVE%20ATTACK",
       "genre": ""
     },
     {
       "rank": 10,
-      "title": "삐그덕 (Feat. 아이유)",
-      "artist": "Crush",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41568/4156811.jpg?version=20261125015131",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=Crush%20%EC%82%90%EA%B7%B8%EB%8D%95%20%28Feat.%20%EC%95%84%EC%9D%B4%EC%9C%A0%29",
-      "genre": ""
-    },
-    {
-      "rank": 11,
-      "title": "Looks Can Kill",
-      "artist": "IVE (아이브)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41567/4156785.jpg?version=20261110003551",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=IVE%20%28%EC%95%84%EC%9D%B4%EB%B8%8C%29%20Looks%20Can%20Kill",
-      "genre": ""
-    },
-    {
-      "rank": 12,
       "title": "기립 (GiiiRIP)",
       "artist": "BIGBANG (빅뱅)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41586/4158658.jpg?version=20261126012300",
@@ -124,17 +104,27 @@
       "genre": ""
     },
     {
-      "rank": 13,
-      "title": "퇴사할게여 (Narr. 기안84)",
-      "artist": "소연 (SOYEON)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41539/4153904.jpg?version=20261027060322",
+      "rank": 11,
+      "title": "BAD",
+      "artist": "ATEEZ(에이티즈)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/403583/40358328.jpg?version=20260725005917",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%86%8C%EC%97%B0%20%28SOYEON%29%20%ED%87%B4%EC%82%AC%ED%95%A0%EA%B2%8C%EC%97%AC%20%28Narr.%20%EA%B8%B0%EC%95%8884%29",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=ATEEZ%28%EC%97%90%EC%9D%B4%ED%8B%B0%EC%A6%88%29%20BAD",
       "genre": ""
     },
     {
-      "rank": 14,
+      "rank": 12,
+      "title": "삐그덕 (Feat. 아이유)",
+      "artist": "Crush",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41568/4156811.jpg?version=20261125015131",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=Crush%20%EC%82%90%EA%B7%B8%EB%8D%95%20%28Feat.%20%EC%95%84%EC%9D%B4%EC%9C%A0%29",
+      "genre": ""
+    },
+    {
+      "rank": 13,
       "title": "미장센",
       "artist": "에픽하이 (EPIK HIGH)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41564/4156457.jpg?version=20261029065343",
@@ -144,13 +134,23 @@
       "genre": ""
     },
     {
-      "rank": 15,
-      "title": "LOVE ATTACK",
-      "artist": "RESCENE (리센느)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41063/4106349.jpg?version=20261027052811",
+      "rank": 14,
+      "title": "Looks Can Kill",
+      "artist": "IVE (아이브)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41567/4156785.jpg?version=20261110003551",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=RESCENE%20%28%EB%A6%AC%EC%84%BC%EB%8A%90%29%20LOVE%20ATTACK",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=IVE%20%28%EC%95%84%EC%9D%B4%EB%B8%8C%29%20Looks%20Can%20Kill",
+      "genre": ""
+    },
+    {
+      "rank": 15,
+      "title": "퇴사할게여 (Narr. 기안84)",
+      "artist": "소연 (SOYEON)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41539/4153904.jpg?version=20261027060322",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%86%8C%EC%97%B0%20%28SOYEON%29%20%ED%87%B4%EC%82%AC%ED%95%A0%EA%B2%8C%EC%97%AC%20%28Narr.%20%EA%B8%B0%EC%95%8884%29",
       "genre": ""
     },
     {
@@ -175,16 +175,6 @@
     },
     {
       "rank": 18,
-      "title": "All I Want for Christmas Is You",
-      "artist": "Mariah Carey(머라이어 캐리)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/8/829.jpg?version=20261125013949",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=Mariah%20Carey%28%EB%A8%B8%EB%9D%BC%EC%9D%B4%EC%96%B4%20%EC%BA%90%EB%A6%AC%29%20All%20I%20Want%20for%20Christmas%20Is%20You",
-      "genre": ""
-    },
-    {
-      "rank": 19,
       "title": "갑자기",
       "artist": "아이오아이(I.O.I)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41478/4147898.jpg?version=20261029064630",
@@ -194,23 +184,33 @@
       "genre": ""
     },
     {
+      "rank": 19,
+      "title": "Unspecial",
+      "artist": "태연 (TAEYEON)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41590/4159083.jpg?version=20261211004325",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%83%9C%EC%97%B0%20%28TAEYEON%29%20Unspecial",
+      "genre": ""
+    },
+    {
       "rank": 20,
+      "title": "Drip",
+      "artist": "ATEEZ(에이티즈)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/410268/41026868.jpg?version=20261027002609",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=ATEEZ%28%EC%97%90%EC%9D%B4%ED%8B%B0%EC%A6%88%29%20Drip",
+      "genre": ""
+    },
+    {
+      "rank": 21,
       "title": "REDRED",
       "artist": "CORTIS (코르티스)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41458/4145866.jpg?version=20260531000104",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
       "youtubeUrl": "https://www.youtube.com/results?search_query=CORTIS%20%28%EC%BD%94%EB%A5%B4%ED%8B%B0%EC%8A%A4%29%20REDRED",
-      "genre": ""
-    },
-    {
-      "rank": 21,
-      "title": "Drowning",
-      "artist": "WOODZ",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/40839/4083984.jpg?version=20261027051318",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=WOODZ%20Drowning",
       "genre": ""
     },
     {
@@ -225,12 +225,12 @@
     },
     {
       "rank": 23,
-      "title": "Drip",
-      "artist": "ATEEZ(에이티즈)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/410268/41026868.jpg?version=20261027002609",
+      "title": "Drowning",
+      "artist": "WOODZ",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/40839/4083984.jpg?version=20261027051318",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=ATEEZ%28%EC%97%90%EC%9D%B4%ED%8B%B0%EC%A6%88%29%20Drip",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=WOODZ%20Drowning",
       "genre": ""
     },
     {
@@ -245,6 +245,26 @@
     },
     {
       "rank": 25,
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey(머라이어 캐리)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/8/829.jpg?version=20261125013949",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=Mariah%20Carey%28%EB%A8%B8%EB%9D%BC%EC%9D%B4%EC%96%B4%20%EC%BA%90%EB%A6%AC%29%20All%20I%20Want%20for%20Christmas%20Is%20You",
+      "genre": ""
+    },
+    {
+      "rank": 26,
+      "title": "Prankstar (Feat. DPR IAN)",
+      "artist": "코드 쿤스트",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41592/4159249.jpg?version=20261210004621",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%BD%94%EB%93%9C%20%EC%BF%A4%EC%8A%A4%ED%8A%B8%20Prankstar%20%28Feat.%20DPR%20IAN%29",
+      "genre": ""
+    },
+    {
+      "rank": 27,
       "title": "Good Goodbye",
       "artist": "화사 (HWASA)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41305/4130508.jpg?version=20261027055217",
@@ -254,47 +274,7 @@
       "genre": ""
     },
     {
-      "rank": 26,
-      "title": "Deja Vu",
-      "artist": "RESCENE (리센느)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41223/4122375.jpg?version=20261027054913",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=RESCENE%20%28%EB%A6%AC%EC%84%BC%EB%8A%90%29%20Deja%20Vu",
-      "genre": ""
-    },
-    {
-      "rank": 27,
-      "title": "사랑하게 될 거야",
-      "artist": "한로로",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/205869/20586963.jpg?version=20240904004214",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%8C%20%EB%90%A0%20%EA%B1%B0%EC%95%BC",
-      "genre": ""
-    },
-    {
       "rank": 28,
-      "title": "0+0",
-      "artist": "한로로",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/207447/20744778.jpg?version=20260709005125",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%200%2B0",
-      "genre": ""
-    },
-    {
-      "rank": 29,
-      "title": "CRASH",
-      "artist": "ALLDAY PROJECT",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41556/4155602.jpg?version=20260929004144",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=ALLDAY%20PROJECT%20CRASH",
-      "genre": ""
-    },
-    {
-      "rank": 30,
       "title": "내게 사랑이 뭐냐고 물어본다면",
       "artist": "로이킴",
       "artwork": "https://image.bugsm.co.kr/album/images/50/206771/20677117.jpg?version=20261029130421",
@@ -304,17 +284,27 @@
       "genre": ""
     },
     {
-      "rank": 31,
-      "title": "Dear my crazy soulmate",
-      "artist": "아이유(IU)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41547/4154773.jpg?version=20261027060400",
+      "rank": 29,
+      "title": "사랑하게 될 거야",
+      "artist": "한로로",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/205869/20586963.jpg?version=20240904004214",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%95%84%EC%9D%B4%EC%9C%A0%28IU%29%20Dear%20my%20crazy%20soulmate",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%8C%20%EB%90%A0%20%EA%B1%B0%EC%95%BC",
       "genre": ""
     },
     {
-      "rank": 32,
+      "rank": 30,
+      "title": "Deja Vu",
+      "artist": "RESCENE (리센느)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41223/4122375.jpg?version=20261027054913",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=RESCENE%20%28%EB%A6%AC%EC%84%BC%EB%8A%90%29%20Deja%20Vu",
+      "genre": ""
+    },
+    {
+      "rank": 31,
       "title": "Popcorn",
       "artist": "도경수(D.O.)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/206405/20640582.jpg?version=20261029125700",
@@ -324,33 +314,43 @@
       "genre": ""
     },
     {
-      "rank": 33,
-      "title": "RUDE!",
-      "artist": "Hearts2Hearts (하츠투하츠)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41410/4141087.jpg?version=20261027055757",
+      "rank": 32,
+      "title": "LEMONADE",
+      "artist": "aespa",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41471/4147162.jpg?version=20261027060010",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=Hearts2Hearts%20%28%ED%95%98%EC%B8%A0%ED%88%AC%ED%95%98%EC%B8%A0%29%20RUDE%21",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=aespa%20LEMONADE",
+      "genre": ""
+    },
+    {
+      "rank": 33,
+      "title": "사쿠란보",
+      "artist": "YENA (최예나)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41583/4158344.jpg?version=20261119003512",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=YENA%20%28%EC%B5%9C%EC%98%88%EB%82%98%29%20%EC%82%AC%EC%BF%A0%EB%9E%80%EB%B3%B4",
       "genre": ""
     },
     {
       "rank": 34,
-      "title": "Santa Tell Me",
-      "artist": "Ariana Grande(아리아나 그란데)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/4656/465672.jpg?version=20241212013111",
+      "title": "CRASH",
+      "artist": "ALLDAY PROJECT",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41556/4155602.jpg?version=20260929004144",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=Ariana%20Grande%28%EC%95%84%EB%A6%AC%EC%95%84%EB%82%98%20%EA%B7%B8%EB%9E%80%EB%8D%B0%29%20Santa%20Tell%20Me",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=ALLDAY%20PROJECT%20CRASH",
       "genre": ""
     },
     {
       "rank": 35,
-      "title": "타임캡슐",
-      "artist": "다비치",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41306/4130608.jpg?version=20261027055220",
+      "title": "0+0",
+      "artist": "한로로",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/207447/20744778.jpg?version=20260709005125",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%8B%A4%EB%B9%84%EC%B9%98%20%ED%83%80%EC%9E%84%EC%BA%A1%EC%8A%90",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%95%9C%EB%A1%9C%EB%A1%9C%200%2B0",
       "genre": ""
     },
     {
@@ -365,46 +365,16 @@
     },
     {
       "rank": 37,
-      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
-      "artist": "AKMU(악뮤)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/202788/20278851.jpg?version=20210727012601",
+      "title": "toxic till the end",
+      "artist": "로제(ROSÉ)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41113/4111311.jpg?version=20250319100710",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=AKMU%28%EC%95%85%EB%AE%A4%29%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9D%B4%EB%B3%84%EA%B9%8C%EC%A7%80%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%A0%EC%96%B4%2C%20%EB%84%90%20%EC%82%AC%EB%9E%91%ED%95%98%EB%8A%94%20%EA%B1%B0%EC%A7%80",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%A1%9C%EC%A0%9C%28ROS%C3%89%29%20toxic%20till%20the%20end",
       "genre": ""
     },
     {
       "rank": 38,
-      "title": "모든 날, 모든 순간 (Every day, Every Moment)",
-      "artist": "폴킴(Paul Kim)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/201547/20154722.jpg?version=20261027063907",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%ED%8F%B4%ED%82%B4%28Paul%20Kim%29%20%EB%AA%A8%EB%93%A0%20%EB%82%A0%2C%20%EB%AA%A8%EB%93%A0%20%EC%88%9C%EA%B0%84%20%28Every%20day%2C%20Every%20Moment%29",
-      "genre": ""
-    },
-    {
-      "rank": 39,
-      "title": "소문의 낙원",
-      "artist": "AKMU(악뮤)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41449/4144938.jpg?version=20260409004051",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=AKMU%28%EC%95%85%EB%AE%A4%29%20%EC%86%8C%EB%AC%B8%EC%9D%98%20%EB%82%99%EC%9B%90",
-      "genre": ""
-    },
-    {
-      "rank": 40,
-      "title": "Prankstar (Feat. DPR IAN)",
-      "artist": "코드 쿤스트",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41592/4159249.jpg?version=20261210004621",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%BD%94%EB%93%9C%20%EC%BF%A4%EC%8A%A4%ED%8A%B8%20Prankstar%20%28Feat.%20DPR%20IAN%29",
-      "genre": ""
-    },
-    {
-      "rank": 41,
       "title": "기쁨, 슬픔, 아름다운 마음",
       "artist": "AKMU(악뮤)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41449/4144938.jpg?version=20260409004051",
@@ -414,57 +384,17 @@
       "genre": ""
     },
     {
-      "rank": 42,
-      "title": "주저하는 연인들을 위해",
-      "artist": "잔나비",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/202371/20237198.jpg?version=20261027064909",
+      "rank": 39,
+      "title": "첫 눈",
+      "artist": "EXO",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/4005/400586.jpg?version=20261027042720",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%9E%94%EB%82%98%EB%B9%84%20%EC%A3%BC%EC%A0%80%ED%95%98%EB%8A%94%20%EC%97%B0%EC%9D%B8%EB%93%A4%EC%9D%84%20%EC%9C%84%ED%95%B4",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=EXO%20%EC%B2%AB%20%EB%88%88",
       "genre": ""
     },
     {
-      "rank": 43,
-      "title": "너에게 닿기를",
-      "artist": "10CM",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41159/4115921.jpg?version=20261027053945",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=10CM%20%EB%84%88%EC%97%90%EA%B2%8C%20%EB%8B%BF%EA%B8%B0%EB%A5%BC",
-      "genre": ""
-    },
-    {
-      "rank": 44,
-      "title": "Guitarist",
-      "artist": "도경수(D.O.)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/208389/20838948.jpg?version=20261029132127",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%8F%84%EA%B2%BD%EC%88%98%28D.O.%29%20Guitarist",
-      "genre": ""
-    },
-    {
-      "rank": 45,
-      "title": "LEMONADE",
-      "artist": "aespa",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41471/4147162.jpg?version=20261027060010",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=aespa%20LEMONADE",
-      "genre": ""
-    },
-    {
-      "rank": 46,
-      "title": "BANG BANG",
-      "artist": "IVE (아이브)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41402/4140258.jpg?version=20261027055736",
-      "releaseDate": "",
-      "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=IVE%20%28%EC%95%84%EC%9D%B4%EB%B8%8C%29%20BANG%20BANG",
-      "genre": ""
-    },
-    {
-      "rank": 47,
+      "rank": 40,
       "title": "캐치 캐치",
       "artist": "YENA (최예나)",
       "artwork": "https://image.bugsm.co.kr/album/images/50/41428/4142853.jpg?version=20261029064325",
@@ -474,47 +404,117 @@
       "genre": ""
     },
     {
-      "rank": 48,
-      "title": "에피소드",
-      "artist": "이무진",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/40941/4094127.jpg?version=20250101001125",
+      "rank": 41,
+      "title": "Dear my crazy soulmate",
+      "artist": "아이유(IU)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41547/4154773.jpg?version=20261027060400",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%9D%B4%EB%AC%B4%EC%A7%84%20%EC%97%90%ED%94%BC%EC%86%8C%EB%93%9C",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%95%84%EC%9D%B4%EC%9C%A0%28IU%29%20Dear%20my%20crazy%20soulmate",
+      "genre": ""
+    },
+    {
+      "rank": 42,
+      "title": "404 (New Era)",
+      "artist": "KiiiKiii (키키)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41388/4138853.jpg?version=20261027055707",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=KiiiKiii%20%28%ED%82%A4%ED%82%A4%29%20404%20%28New%20Era%29",
+      "genre": ""
+    },
+    {
+      "rank": 43,
+      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+      "artist": "AKMU(악뮤)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/202788/20278851.jpg?version=20210727012601",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=AKMU%28%EC%95%85%EB%AE%A4%29%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9D%B4%EB%B3%84%EA%B9%8C%EC%A7%80%20%EC%82%AC%EB%9E%91%ED%95%98%EA%B2%A0%EC%96%B4%2C%20%EB%84%90%20%EC%82%AC%EB%9E%91%ED%95%98%EB%8A%94%20%EA%B1%B0%EC%A7%80",
+      "genre": ""
+    },
+    {
+      "rank": 44,
+      "title": "RUDE!",
+      "artist": "Hearts2Hearts (하츠투하츠)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41410/4141087.jpg?version=20261027055757",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=Hearts2Hearts%20%28%ED%95%98%EC%B8%A0%ED%88%AC%ED%95%98%EC%B8%A0%29%20RUDE%21",
+      "genre": ""
+    },
+    {
+      "rank": 45,
+      "title": "Guitarist",
+      "artist": "도경수(D.O.)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/208389/20838948.jpg?version=20261029132127",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%8F%84%EA%B2%BD%EC%88%98%28D.O.%29%20Guitarist",
+      "genre": ""
+    },
+    {
+      "rank": 46,
+      "title": "타임캡슐",
+      "artist": "다비치",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41306/4130608.jpg?version=20261027055220",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%8B%A4%EB%B9%84%EC%B9%98%20%ED%83%80%EC%9E%84%EC%BA%A1%EC%8A%90",
+      "genre": ""
+    },
+    {
+      "rank": 47,
+      "title": "천상연",
+      "artist": "이창섭",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/40963/4096392.jpg?version=20240222064728",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%9D%B4%EC%B0%BD%EC%84%AD%20%EC%B2%9C%EC%83%81%EC%97%B0",
+      "genre": ""
+    },
+    {
+      "rank": 48,
+      "title": "Pretty Girl",
+      "artist": "RESCENE (리센느)",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41511/4151191.jpg?version=20261029064842",
+      "releaseDate": "",
+      "url": "https://music.bugs.co.kr/chart",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=RESCENE%20%28%EB%A6%AC%EC%84%BC%EB%8A%90%29%20Pretty%20Girl",
       "genre": ""
     },
     {
       "rank": 49,
-      "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
-      "artist": "너드커넥션(Nerd Connection)",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/40901/4090168.jpg?version=20261121010704",
+      "title": "Whiplash",
+      "artist": "aespa",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41087/4108755.jpg?version=20261027053006",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=%EB%84%88%EB%93%9C%EC%BB%A4%EB%84%A5%EC%85%98%28Nerd%20Connection%29%20%EA%B7%B8%EB%8C%80%EB%A7%8C%20%EC%9E%88%EB%8B%A4%EB%A9%B4%20%28%EC%97%AC%EB%A6%84%EB%82%A0%20%EC%9A%B0%EB%A6%AC%20X%20%EB%84%88%EB%93%9C%EC%BB%A4%EB%84%A5%EC%85%98%20%28Nerd%20Connection%29%29",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=aespa%20Whiplash",
       "genre": ""
     },
     {
       "rank": 50,
-      "title": "Blue Valentine",
-      "artist": "NMIXX",
-      "artwork": "https://image.bugsm.co.kr/album/images/50/41299/4129960.jpg?version=20261029063739",
+      "title": "모르시나요(PROD.로코베리)",
+      "artist": "조째즈",
+      "artwork": "https://image.bugsm.co.kr/album/images/50/41125/4112579.jpg?version=20261027053430",
       "releaseDate": "",
       "url": "https://music.bugs.co.kr/chart",
-      "youtubeUrl": "https://www.youtube.com/results?search_query=NMIXX%20Blue%20Valentine",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=%EC%A1%B0%EC%A7%B8%EC%A6%88%20%EB%AA%A8%EB%A5%B4%EC%8B%9C%EB%82%98%EC%9A%94%28PROD.%EB%A1%9C%EC%BD%94%EB%B2%A0%EB%A6%AC%29",
       "genre": ""
     }
   ],
   "boxofficeSource": "영화진흥위원회 KOBIS 일별 박스오피스",
-  "boxofficeDate": "2026-12-09",
+  "boxofficeDate": "2026-12-10",
   "boxoffice": [
     {
       "rank": 1,
       "title": "폭설",
       "delta": "-",
       "openDate": "2026-11-18",
-      "salesShare": "22.4%",
-      "dailyAudi": "29,920",
-      "totalAudi": "1,168,138",
+      "salesShare": "23.3%",
+      "dailyAudi": "28,165",
+      "totalAudi": "1,196,303",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%ED%8F%AD%EC%84%A4"
     },
     {
@@ -522,90 +522,90 @@
       "title": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
       "delta": "-",
       "openDate": "2026-12-03",
-      "salesShare": "11.8%",
-      "dailyAudi": "15,672",
-      "totalAudi": "224,125",
+      "salesShare": "10.7%",
+      "dailyAudi": "12,672",
+      "totalAudi": "236,488",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B0%94%EC%BA%89%EC%8A%A4"
     },
     {
       "rank": 3,
-      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도 New",
-      "delta": "-",
-      "openDate": "2022-11-30",
-      "salesShare": "7.5%",
-      "dailyAudi": "9,362",
-      "totalAudi": "1,281,313",
-      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%98%A4%EB%8A%98%20%EB%B0%A4%2C%20%EC%84%B8%EA%B3%84%EC%97%90%EC%84%9C%20%EC%9D%B4%20%EC%82%AC%EB%9E%91%EC%9D%B4%20%EC%82%AC%EB%9D%BC%EC%A7%84%EB%8B%A4%20%ED%95%B4%EB%8F%84%20New"
-    },
-    {
-      "rank": 4,
-      "title": "유 캔 씨 에브리씽 New",
-      "delta": "-",
-      "openDate": "2026-12-09",
-      "salesShare": "7.2%",
-      "dailyAudi": "8,767",
-      "totalAudi": "9,686",
-      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%9C%A0%20%EC%BA%94%20%EC%94%A8%20%EC%97%90%EB%B8%8C%EB%A6%AC%EC%94%BD%20New"
-    },
-    {
-      "rank": 5,
       "title": "헥스: 마녀왕국",
-      "delta": "▼2",
+      "delta": "▲2",
       "openDate": "2026-11-25",
-      "salesShare": "4.5%",
-      "dailyAudi": "6,904",
-      "totalAudi": "290,858",
+      "salesShare": "6.2%",
+      "dailyAudi": "9,299",
+      "totalAudi": "300,092",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%ED%97%A5%EC%8A%A4%3A%20%EB%A7%88%EB%85%80%EC%99%95%EA%B5%AD"
     },
     {
-      "rank": 6,
+      "rank": 4,
       "title": "극장판 치이카와: 인어 섬의 비밀",
-      "delta": "-",
+      "delta": "▲2",
       "openDate": "2026-09-30",
-      "salesShare": "2.8%",
-      "dailyAudi": "3,716",
-      "totalAudi": "3,237,375",
+      "salesShare": "6.8%",
+      "dailyAudi": "8,097",
+      "totalAudi": "3,245,472",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
+    },
+    {
+      "rank": 5,
+      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
+      "delta": "▼2",
+      "openDate": "2022-11-30",
+      "salesShare": "6.1%",
+      "dailyAudi": "6,642",
+      "totalAudi": "1,287,955",
+      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%98%A4%EB%8A%98%20%EB%B0%A4%2C%20%EC%84%B8%EA%B3%84%EC%97%90%EC%84%9C%20%EC%9D%B4%20%EC%82%AC%EB%9E%91%EC%9D%B4%20%EC%82%AC%EB%9D%BC%EC%A7%84%EB%8B%A4%20%ED%95%B4%EB%8F%84"
+    },
+    {
+      "rank": 6,
+      "title": "유 캔 씨 에브리씽",
+      "delta": "▼2",
+      "openDate": "2026-12-09",
+      "salesShare": "5.3%",
+      "dailyAudi": "5,815",
+      "totalAudi": "15,501",
+      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%9C%A0%20%EC%BA%94%20%EC%94%A8%20%EC%97%90%EB%B8%8C%EB%A6%AC%EC%94%BD"
     },
     {
       "rank": 7,
       "title": "슬픈 열대",
-      "delta": "▼3",
+      "delta": "-",
       "openDate": "2026-11-25",
-      "salesShare": "2.5%",
-      "dailyAudi": "3,274",
-      "totalAudi": "207,252",
+      "salesShare": "2.9%",
+      "dailyAudi": "3,635",
+      "totalAudi": "210,887",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%8A%AC%ED%94%88%20%EC%97%B4%EB%8C%80"
     },
     {
       "rank": 8,
-      "title": "듄: 파트2 New",
-      "delta": "-",
-      "openDate": "2024-02-28",
-      "salesShare": "3.2%",
-      "dailyAudi": "2,795",
-      "totalAudi": "2,021,924",
-      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EB%93%84%3A%20%ED%8C%8C%ED%8A%B82%20New"
-    },
-    {
-      "rank": 9,
       "title": "헝거게임 50번째 추첨의 날",
-      "delta": "▼4",
+      "delta": "▲1",
       "openDate": "2026-11-18",
-      "salesShare": "1.8%",
-      "dailyAudi": "2,372",
-      "totalAudi": "193,315",
+      "salesShare": "2.4%",
+      "dailyAudi": "3,058",
+      "totalAudi": "196,373",
       "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%ED%97%9D%EA%B1%B0%EA%B2%8C%EC%9E%84%2050%EB%B2%88%EC%A7%B8%20%EC%B6%94%EC%B2%A8%EC%9D%98%20%EB%82%A0"
     },
     {
+      "rank": 9,
+      "title": "듄: 파트 2 특별판",
+      "delta": "▲4",
+      "openDate": "2026-12-02",
+      "salesShare": "4.4%",
+      "dailyAudi": "2,624",
+      "totalAudi": "34,163",
+      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EB%93%84%3A%20%ED%8C%8C%ED%8A%B8%202%20%ED%8A%B9%EB%B3%84%ED%8C%90"
+    },
+    {
       "rank": 10,
-      "title": "청어 New",
-      "delta": "-",
-      "openDate": "2026-12-09",
-      "salesShare": "1.6%",
-      "dailyAudi": "2,165",
-      "totalAudi": "3,367",
-      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%B2%AD%EC%96%B4%20New"
+      "title": "여전히 찬란하게",
+      "delta": "▲49",
+      "openDate": "2026-10-21",
+      "salesShare": "2.0%",
+      "dailyAudi": "2,387",
+      "totalAudi": "92,260",
+      "naverUrl": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%97%AC%EC%A0%84%ED%9E%88%20%EC%B0%AC%EB%9E%80%ED%95%98%EA%B2%8C"
     }
   ]
 }
